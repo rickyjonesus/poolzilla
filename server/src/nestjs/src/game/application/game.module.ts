@@ -9,7 +9,10 @@ import GameRepository from "./ports/game.repository";
 
 @Module({
   controllers: [GameController],
-  providers: [GameService, MockGameRepository],
+  providers: [GameService, {
+    provide: GameRepository,
+    useClass: MockGameRepository
+  }],
   exports: [GameService]
 })
 export class GameModule { }
