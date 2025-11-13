@@ -22,6 +22,18 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "get-players",
+			"id": "236082-05179785-a7f7-405d-a127-dca559c4c186",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
 		}
 	]
 }
