@@ -1,0 +1,27 @@
+{
+	"info": {
+		"_postman_id": "236082-25c6c5d1-22a7-42c4-87d1-c820831c2313",
+		"name": "Default",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "HelloWorld",
+			"id": "236082-69cefa53-1053-4f29-9d8a-123663138aae",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url}}",
+					"host": [
+						"{{url}}"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
