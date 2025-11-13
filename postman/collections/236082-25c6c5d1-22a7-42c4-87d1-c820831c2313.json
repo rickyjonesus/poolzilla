@@ -16,7 +16,16 @@
 					},
 					"request": {
 						"method": "GET",
-						"header": []
+						"header": [],
+						"url": {
+							"raw": "{{url}}/player",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"player"
+							]
+						}
 					},
 					"response": []
 				}
@@ -34,7 +43,16 @@
 					},
 					"request": {
 						"method": "GET",
-						"header": []
+						"header": [],
+						"url": {
+							"raw": "{{url}}/game",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"game"
+							]
+						}
 					},
 					"response": []
 				}
