@@ -6,6 +6,11 @@
 	},
 	"item": [
 		{
+			"name": "players",
+			"item": [],
+			"id": "236082-6d4de26e-4b8e-431d-8ec9-2da2e0dbacc9"
+		},
+		{
 			"name": "HelloWorld",
 			"id": "236082-69cefa53-1053-4f29-9d8a-123663138aae",
 			"protocolProfileBehavior": {
