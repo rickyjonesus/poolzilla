@@ -61,7 +61,20 @@
 		},
 		{
 			"name": "Tournament",
-			"item": [],
+			"item": [
+				{
+					"name": "BuildTournament",
+					"id": "236082-785a84b7-da8f-4fd3-8d1f-34b37cc71740",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				}
+			],
 			"id": "236082-ceaee966-8192-407d-b825-1afccd34e38a"
 		},
 		{
@@ -79,18 +92,6 @@
 						"{{url}}"
 					]
 				}
-			},
-			"response": []
-		},
-		{
-			"name": "BuildTournament",
-			"id": "236082-785a84b7-da8f-4fd3-8d1f-34b37cc71740",
-			"protocolProfileBehavior": {
-				"disableBodyPruning": true
-			},
-			"request": {
-				"method": "GET",
-				"header": []
 			},
 			"response": []
 		}
