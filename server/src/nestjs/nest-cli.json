@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/nest-cli",
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "src",
+  "compilerOptions": {
+    "deleteOutDir": true
+  },
+  "projects": {
+    "pythia": {
+      "type": "library",
+      "root": "src/game",
+      "entryFile": "index",
+      "sourceRoot": "src/game",
+      "compilerOptions": {
+        "tsConfigPath": "src/game/tsconfig.json"
+      }
+    }
+  }
+}
