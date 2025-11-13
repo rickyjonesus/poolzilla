@@ -60,6 +60,11 @@
 			"id": "236082-45f58f57-a31c-4a5f-a598-9ec04f5c6fe4"
 		},
 		{
+			"name": "Tournament",
+			"item": [],
+			"id": "236082-ceaee966-8192-407d-b825-1afccd34e38a"
+		},
+		{
 			"name": "HelloWorld",
 			"id": "236082-69cefa53-1053-4f29-9d8a-123663138aae",
 			"protocolProfileBehavior": {
@@ -78,7 +83,7 @@
 			"response": []
 		},
 		{
-			"name": "New Request",
+			"name": "BuildTournament",
 			"id": "236082-785a84b7-da8f-4fd3-8d1f-34b37cc71740",
 			"protocolProfileBehavior": {
 				"disableBodyPruning": true
