@@ -28,6 +28,18 @@
 						}
 					},
 					"response": []
+				},
+				{
+					"name": "CreatePlayer",
+					"id": "236082-68780606-8c2e-4320-89dc-d0ea0e7858c5",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
 				}
 			],
 			"id": "236082-6d4de26e-4b8e-431d-8ec9-2da2e0dbacc9"
