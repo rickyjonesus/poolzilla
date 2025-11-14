@@ -1,5 +1,6 @@
-import { Controller, Delete, Get, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Patch, Post } from '@nestjs/common';
 import { GameService } from '../../application/game.service';
+import { Game } from '../../domain/game';
 
 @Controller('game')
 export class GameController {
@@ -12,18 +13,20 @@ export class GameController {
     }
 
     @Post()
-    createPlayer() {
-        return 'This action adds a new player';
+    createGame(@Body() game: Game) {
+        return this.gameService.addGame(game);
     }
 
     @Patch()
-    updatePlayer() {
-        return 'This action updates a player';
+    updateGame() {
+        return 'This action updates a game';
     }
 
     @Delete()
-    removePlayer() {
-        return 'This action removes a player';
+    removeGame() {
+        return 'This action removes a game';
     }
     
 }
+
+

@@ -1,9 +1,10 @@
 
 import { Module } from "@nestjs/common";
-import { MockGameRepository } from "../infrastructure/persistence/mock/game.repository";
+import { InMemoryGameRepository } from "../infrastructure/persistence/mock/gameInMemory.repository";
 import { GameController } from "../presenters/http/game.controller";
 import { GameService } from "./game.service";
 import GameRepository from "./ports/game.repository";
+import { MongoGameRepository } from "../infrastructure/gameMongo.repository";
 
 
 
@@ -11,7 +12,7 @@ import GameRepository from "./ports/game.repository";
   controllers: [GameController],
   providers: [GameService, {
     provide: GameRepository,
-    useClass: MockGameRepository
+    useClass: MongoGameRepository
   }],
   exports: [GameService]
 })

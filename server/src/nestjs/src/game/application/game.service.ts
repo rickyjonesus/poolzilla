@@ -9,4 +9,10 @@ export class GameService{
     async getGames(): Promise<Game[]> {
         return this.gameRepository.findAll();
     }
+
+    async addGame(game: Game): Promise<Game> {
+        return this.gameRepository.create(game);
+    }
+
+    
 }

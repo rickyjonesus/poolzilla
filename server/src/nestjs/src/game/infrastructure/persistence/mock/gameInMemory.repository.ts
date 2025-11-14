@@ -3,10 +3,14 @@ import { Injectable } from '@nestjs/common';
 import { MockPlayerRepository } from '../../../../player/infastructure/persistence/mock/player.repository';
 import GameRepository from '../../../application/ports/game.repository';
 import { Player } from '../../../../player/domain/player';
+import { InjectConnection } from '@nestjs/mongoose';
+import { Connection } from 'mongoose';
 
 
 @Injectable()
-export class MockGameRepository extends GameRepository {
+export class InMemoryGameRepository extends GameRepository {
+
+
   private games: Game[] = [{
     id: 1,
     players: MockPlayerRepository.players,
