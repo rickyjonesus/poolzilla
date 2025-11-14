@@ -55,6 +55,18 @@
 						}
 					},
 					"response": []
+				},
+				{
+					"name": "CreateGame",
+					"id": "236082-d6d77c9d-3a5e-4927-b7e1-41e90d41bba6",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
 				}
 			],
 			"id": "236082-45f58f57-a31c-4a5f-a598-9ec04f5c6fe4"
