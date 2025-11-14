@@ -75,8 +75,26 @@
 						"disableBodyPruning": true
 					},
 					"request": {
-						"method": "GET",
-						"header": []
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"players\":\n    [\n        {\n            \"_id\":\"69179f1d0e7365411ce42a04\" \n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/game",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"game"
+							]
+						}
 					},
 					"response": []
 				}
