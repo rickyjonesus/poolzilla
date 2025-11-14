@@ -6,12 +6,12 @@ import PlayerRepository from '../../../application/ports/player.repository';
 export class MockPlayerRepository extends PlayerRepository {
   public static players: Player[] = [{
     id: 1,
-    name: 'John Doe',
-    points: 100,
+    firstName: 'John',
+    lastName: 'Doe',
   }, {
     id: 2,
-    name: 'Jane Doe',
-    points: 200,
+    firstName: 'Jane',
+    lastName: 'Smith',
   }];
 
   async findAll(): Promise<Player[]> {

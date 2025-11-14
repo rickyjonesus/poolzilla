@@ -3,12 +3,13 @@ import { Module } from '@nestjs/common';
 import { PlayerController } from '../presenters/http/player.controller';
 import PlayerRepository from './ports/player.repository';
 import { PlayerService } from './player.service';
+import { MongoPlayerRepository } from '../infastructure/persistence/mock/player.mongo.repository';
 
 
 
 @Module({
   controllers: [PlayerController],
-  providers: [PlayerService, MockPlayerRepository],
+  providers: [PlayerService, {  provide: PlayerRepository, useClass: MongoPlayerRepository }],
   exports: [PlayerService]
 })
 export class PlayerModule { }
