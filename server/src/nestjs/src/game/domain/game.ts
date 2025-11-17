@@ -1,5 +1,5 @@
  import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { HydratedDocument, Types } from 'mongoose';
+import mongoose, { HydratedDocument, Types } from 'mongoose';
 import { PlayerSchema, type Player } from "../../player/domain/player";
 
 @Schema()
@@ -8,7 +8,7 @@ export class Game{
     @Prop()
     id: number;
 
-    @Prop({ type: Types.ObjectId, default: null, ref: 'Game' })  
+    @Prop({ type: mongoose.Schema.Types.ObjectId, default: null, ref: 'Game' })  
     nextGame: Game | null;
 
     @Prop({ type: [{ type: PlayerSchema }] })
