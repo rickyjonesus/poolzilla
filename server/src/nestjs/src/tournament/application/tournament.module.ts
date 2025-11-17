@@ -1,18 +1,18 @@
 
 import { Module } from "@nestjs/common";
-import { MockGameRepository } from "../infrastructure/persistence/mock/tournament.repository";
-import { GameController } from "../presenters/http/tournament.controller";
-import { GameService } from "./tournament.service";
-import GameRepository from "./ports/tournament.repository";
+import { MockGameRepository as TournamentGameRepository } from "../infrastructure/persistence/mock/tournament.repository";
+import { GameController as TournamentController } from "../presenters/http/tournament.controller";
+import TournamentRepository from "./ports/tournament.repository";
+import { TournamentService } from "./tournament.service";
 
 
 
 @Module({
-  controllers: [GameController],
-  providers: [GameService, {
-    provide: GameRepository,
-    useClass: MockGameRepository
+  controllers: [TournamentController],
+  providers: [TournamentService, {
+    provide: TournamentRepository,
+    useClass: TournamentGameRepository
   }],
-  exports: [GameService]
+  exports: [TournamentService]
 })
 export class GameModule { }
