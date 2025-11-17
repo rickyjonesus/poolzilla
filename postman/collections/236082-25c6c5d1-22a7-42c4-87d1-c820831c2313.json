@@ -30,7 +30,7 @@
 					"response": []
 				},
 				{
-					"name": "CreatePlayer",
+					"name": "create player",
 					"id": "236082-68780606-8c2e-4320-89dc-d0ea0e7858c5",
 					"protocolProfileBehavior": {
 						"disableBodyPruning": true
