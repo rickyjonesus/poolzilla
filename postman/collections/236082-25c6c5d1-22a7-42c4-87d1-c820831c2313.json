@@ -147,7 +147,7 @@
 					"response": []
 				},
 				{
-					"name": "GetGames Copy",
+					"name": "DeleteGame",
 					"id": "236082-b5828703-15f0-4a8a-99c5-0d8a747e487d",
 					"protocolProfileBehavior": {
 						"disableBodyPruning": true
