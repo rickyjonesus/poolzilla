@@ -52,6 +52,18 @@
 						"header": []
 					},
 					"response": []
+				},
+				{
+					"name": "New Request",
+					"id": "236082-efa72a79-16d2-42ec-b59b-7d14b99427d7",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
 				}
 			],
 			"id": "236082-6d4de26e-4b8e-431d-8ec9-2da2e0dbacc9"
