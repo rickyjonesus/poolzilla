@@ -40,7 +40,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"firstName\": \"ricky\",\n    \"lastName\" : \"jones\",\n    \"email\": \"rickyjonesus@gmail.com\"\n}",
+							"raw": "{\n    \"firstName\": \"Jenn\",\n    \"lastName\" : \"jones\",\n    \"email\": \"rickyjonesus@gmail.com\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
