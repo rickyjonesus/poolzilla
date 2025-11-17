@@ -12,6 +12,7 @@ export class Game{
 
     nextGame: Game | null;
 
+    @Prop({ type: [{ type: Object }] })
     players: Player[];
 
     winner: Player | null;

@@ -19,11 +19,11 @@ export class PlayerService{
         return this.playerRepository.update(player);
     }
 
-    async deletePlayer(id: number): Promise<void> {
-        return this.playerRepository.delete(id);
+    async deletePlayer(playerToDelete: Player): Promise<void> {
+        return this.playerRepository.delete(playerToDelete.id);
     }
 
-    async getPlayerById(id: number): Promise<Player | undefined> {
-        return this.playerRepository.findById(id);
+    async getPlayerById(playerToDelete: Player): Promise<Player | undefined> {
+        return this.playerRepository.findById(playerToDelete.id);
     }   
 }

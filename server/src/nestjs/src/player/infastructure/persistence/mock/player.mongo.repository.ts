@@ -1,48 +1,37 @@
 import { Injectable } from '@nestjs/common';
-import type { Player } from '../../../domain/player';
+import { Player } from '../../../domain/player';
 import PlayerRepository from '../../../application/ports/player.repository';
-import { InjectConnection } from '@nestjs/mongoose';
-import { Connection } from 'mongoose';
+import { InjectConnection, InjectModel } from '@nestjs/mongoose';
+import { Connection, Model } from 'mongoose';
 
 @Injectable()
 export class MongoPlayerRepository extends PlayerRepository {
-  constructor(@InjectConnection() private connection: Connection) {
+  constructor(
+    @InjectConnection() private connection: Connection,
+    @InjectModel(Player.name) private readonly playerModel: Model<Player>) 
+ {
     super();
   }
 
-  public static players: Player[] = [{
-    id: 1,
-    firstName: 'John',
-    lastName: 'Doe',
-  }, {
-    id: 2,
-    firstName: 'Jane',
-    lastName: 'Smith',
-  }];
-
   async findAll(): Promise<Player[]> {
-    return MongoPlayerRepository.players;
+    return this.playerModel.find().exec();
   }
 
   async findById(id: number): Promise<Player | undefined> {
-    return MongoPlayerRepository.players.find(player => player.id === id);
+    return this.connection.collection('players').findOne({ id }) as unknown as Player;
   }
 
   async create(player: Player): Promise<Player> {
-    this.connection.createCollection('players');
-    this.connection.collection('players').insertOne(player);
+    await this.playerModel.create(player);
     return player;
   }
 
   async update(player: Player): Promise<Player> {
-    const index = MongoPlayerRepository.players.findIndex(p => p.id === player.id);
-    if (index !== -1) {
-      MongoPlayerRepository.players[index] = player;
-    }
+    this.playerModel.findByIdAndUpdate(player.id, player).exec();
     return player;
   }
 
   async delete(id: number): Promise<void> {
-    MongoPlayerRepository.players = MongoPlayerRepository.players.filter(player => player.id !== id);
+    this.playerModel.findByIdAndDelete(id).exec();
   }
 }
