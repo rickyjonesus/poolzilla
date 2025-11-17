@@ -18,13 +18,13 @@ export class PlayerController {
     }
 
     @Patch()
-    updatePlayer() {
-        return 'This action updates a player';
+    updatePlayer(@Body() player: Player) {
+        return this.playerService.updatePlayer(player);
     }
 
     @Delete()
-    removePlayer() {
-        return 'This action removes a player';
+    removePlayer(@Body() player: Player) {
+        return this.playerService.deletePlayer(player);
     }
     
 }

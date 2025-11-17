@@ -10,9 +10,25 @@ export class GameService{
         return this.gameRepository.findAll();
     }
 
+    verifyGame(game: Game): void {
+        if(game.players.length < 2) {
+            throw new Error('A game must have at least 2 players');
+        }
+    }
     async addGame(game: Game): Promise<Game> {
+        this.verifyGame(game);
+
         return this.gameRepository.create(game);
     }
+
+    public async updateGame(game: Game): Promise<Game> {
+        this.verifyGame(game);
+        return this.gameRepository.update(game);
+    }
+
+    async deleteGame(id: number): Promise<void> {
+        await this.gameRepository.delete(id);
+    }   
 
     
 }
