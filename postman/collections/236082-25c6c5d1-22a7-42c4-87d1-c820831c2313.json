@@ -36,8 +36,26 @@
 						"disableBodyPruning": true
 					},
 					"request": {
-						"method": "GET",
-						"header": []
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"firstName\": \"ricky\",\n    \"lastName\" : \"jones\",\n    \"email\": \"rickyjonesus@gmail.com\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/player",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"player"
+							]
+						}
 					},
 					"response": []
 				},
