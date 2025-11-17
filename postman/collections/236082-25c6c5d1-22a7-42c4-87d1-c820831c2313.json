@@ -205,6 +205,18 @@
 						}
 					},
 					"response": []
+				},
+				{
+					"name": "New Request",
+					"id": "236082-a2df01f7-0add-4fd0-99c1-ee2cfd93fe3a",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
 				}
 			],
 			"id": "236082-45f58f57-a31c-4a5f-a598-9ec04f5c6fe4"
