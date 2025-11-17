@@ -147,6 +147,27 @@
 					"response": []
 				},
 				{
+					"name": "GetGames Copy",
+					"id": "236082-b5828703-15f0-4a8a-99c5-0d8a747e487d",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/game",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"game"
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "CreateGame",
 					"id": "236082-d6d77c9d-3a5e-4927-b7e1-41e90d41bba6",
 					"protocolProfileBehavior": {
