@@ -87,7 +87,8 @@
                         "noNamespace": "error",
                         "useArrayLiterals": "error",
                         "useAsConstAssertion": "warn",
-                        "useBlockStatements": "off"
+                        "useBlockStatements": "off",
+                        "useImportType": "off"
                     },
                     "suspicious": {
                         "noExplicitAny": "warn",

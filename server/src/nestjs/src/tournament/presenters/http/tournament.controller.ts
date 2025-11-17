@@ -1,4 +1,5 @@
-import { Controller, Delete, Get, Patch, Post } from '@nestjs/common';
+/** biome-ignore-all lint/style/useImportType: NestJS doesn't like import type */
+import { Controller, Post } from '@nestjs/common';
 import { TournamentService } from '../../application/tournament.service';
 import { Game } from '../../domain/tournament';
 
