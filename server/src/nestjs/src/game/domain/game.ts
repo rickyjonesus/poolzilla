@@ -1,12 +1,10 @@
- import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { HydratedDocument, Types } from 'mongoose';
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { HydratedDocument, Types, Document } from 'mongoose';
 import { PlayerSchema, type Player } from "../../player/domain/player";
 
-@Schema()
-export class Game{
 
-    @Prop()
-    id: number;
+@Schema()
+export class Game extends Document{
 
     @Prop({ type: Types.ObjectId, default: null, ref: 'Game' })  
     nextGame: Game | null;

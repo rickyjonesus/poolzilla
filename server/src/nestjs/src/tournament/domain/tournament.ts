@@ -1,12 +1,13 @@
-import type { Player } from "../../player/domain/player";
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import  { Player, PlayerSchema } from "../../player/domain/player";
+import  {Document} from 'mongoose';
 
-export class Game{
+@Schema()
+export class Tournament extends Document{
 
-
-    id: number;
-    nextGame: Game | null;
-    players: Player[];
+    @Prop({ type: PlayerSchema, default: null })
     winner: Player | null;
 
-
 }
+
+export const TournamentSchema = SchemaFactory.createForClass(Tournament);
