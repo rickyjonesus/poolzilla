@@ -1,5 +1,5 @@
 import { Injectable, Post } from "@nestjs/common";
-import type { Game } from "../domain/tournament";
+import type { Tournament } from "../domain/tournament";
 import GameRepository from "./ports/tournament.repository";
 import PlayerRepository from "../../player/application/ports/player.repository";
 import TournamentRepository from "./ports/tournament.repository";
@@ -11,13 +11,14 @@ export class TournamentService{
         private readonly tournamentRepository: TournamentRepository
     ) {}
 
-    async getGames(): Promise<Game[]> {
-        return this.gameRepository.findAll();
+    async getTournaments(): Promise<Tournament[]> {
+        return this.tournamentRepository.findAll();
     }
 
 
-async buildTournament(): Promise<Game[]> {
+async buildTournament(): Promise<Tournament[]> {
     const games = await this.gameRepository.findAll();
+    const players = await this.playerRepository.findAll();
     // Logic to build the tournament structure from the games
     return games; // Return the structured tournament   
 }}

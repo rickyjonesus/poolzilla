@@ -1,4 +1,4 @@
-import { MockPlayerRepository } from '../infastructure/persistence/mock/player.repository';
+
 import { Module } from '@nestjs/common';
 import { PlayerController } from '../presenters/http/player.controller';
 import PlayerRepository from './ports/player.repository';

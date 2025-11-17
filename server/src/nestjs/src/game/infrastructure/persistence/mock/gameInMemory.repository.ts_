@@ -1,6 +1,6 @@
 import { Game } from '../../../domain/game';
 import { Injectable } from '@nestjs/common';
-import { MockPlayerRepository } from '../../../../player/infastructure/persistence/mock/player.repository';
+import { MockPlayerRepository } from '../../../../player/infastructure/persistence/mock/player.repository.ts_';
 import GameRepository from '../../../application/ports/game.repository';
 import { Player } from '../../../../player/domain/player';
 import { InjectConnection } from '@nestjs/mongoose';

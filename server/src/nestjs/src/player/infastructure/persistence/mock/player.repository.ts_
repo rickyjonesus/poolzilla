@@ -5,12 +5,12 @@ import PlayerRepository from '../../../application/ports/player.repository';
 @Injectable()
 export class MockPlayerRepository extends PlayerRepository {
   public static players: Player[] = [{
-    id: 1,
+    _id: "123" as",
     firstName: 'John',
     lastName: 'Doe',
     email: 'john.doe@example.com'
   }, {
-    id: 2,
+    _id: new (require('mongoose').Types.ObjectId)('60d0fe4f5e3a6b001c8e4a01'),
     firstName: 'Jane',
     lastName: 'Smith',
     email: 'jane.smith@example.com'
@@ -20,7 +20,7 @@ export class MockPlayerRepository extends PlayerRepository {
     return MockPlayerRepository.players;
   }
 
-  async findById(id: number): Promise<Player | undefined> {
+  async findById(id: string): Promise<Player | undefined> {
     return MockPlayerRepository.players.find(player => player.id === id);
   }
 
@@ -37,7 +37,7 @@ export class MockPlayerRepository extends PlayerRepository {
     return player;
   }
 
-  async delete(id: number): Promise<void> {
+  async delete(id: string): Promise<void> {
     MockPlayerRepository.players = MockPlayerRepository.players.filter(player => player.id !== id);
   }
 }

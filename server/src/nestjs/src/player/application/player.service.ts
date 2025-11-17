@@ -1,7 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { Player } from "../domain/player";
 import PlayerRepository from "./ports/player.repository"
-import { MockPlayerRepository } from "../infastructure/persistence/mock/player.repository";
 
 @Injectable()
 export class PlayerService{
@@ -23,7 +22,7 @@ export class PlayerService{
         return this.playerRepository.delete(playerToDelete.id);
     }
 
-    async getPlayerById(playerToDelete: Player): Promise<Player | undefined> {
-        return this.playerRepository.findById(playerToDelete.id);
+    async getPlayerById(playerToDelete: string): Promise<Player | undefined> {
+        return this.playerRepository.findById(playerToDelete);
     }   
 }

@@ -16,7 +16,7 @@ export class MongoPlayerRepository extends PlayerRepository {
     return this.playerModel.find().exec();
   }
 
-  async findById(id: number): Promise<Player | undefined> {
+  async findById(id: string): Promise<Player | undefined> {
     return this.playerModel.findById(id).exec();
   }
   async create(player: Player): Promise<Player> {
@@ -29,7 +29,7 @@ export class MongoPlayerRepository extends PlayerRepository {
     return player;
   }
 
-  async delete(id: number): Promise<void> {
+  async delete(id: string): Promise<void> {
     await this.playerModel.findByIdAndDelete(id).exec();
   }
 }

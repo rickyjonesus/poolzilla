@@ -1,7 +1,6 @@
-import type { Game } from "../../domain/tournament";
-
+import { Tournament } from "../../domain/tournament";
 
 export default abstract class TournamentRepository {
-    abstract findAll(): Promise<Game[]>;
+    abstract findAll(): Promise<Tournament[]>;
 }
  

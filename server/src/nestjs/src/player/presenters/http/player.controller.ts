@@ -1,6 +1,7 @@
-import { Body, Controller, Delete, Get, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post } from '@nestjs/common';
 import { PlayerService } from '../../application/player.service';
 import { Player } from '../../domain/player';
+import { get } from 'mongoose';
 
 @Controller('player')
 export class PlayerController {
@@ -12,6 +13,11 @@ export class PlayerController {
         return this.playerService.getPlayers();
     }
 
+    @Get(':id')
+    getPlayerById(@Param('id') id: string) {
+        return this.playerService.getPlayerById(id);
+    }   
+    
     @Post()
     createPlayer(@Body() player: Player) {
         return this.playerService.createPlayer(player)
