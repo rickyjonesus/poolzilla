@@ -66,8 +66,26 @@
 						"disableBodyPruning": true
 					},
 					"request": {
-						"method": "GET",
-						"header": []
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"id\": \"69179f1d0e7365411ce42a04\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/player",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"player"
+							]
+						}
 					},
 					"response": []
 				},
@@ -78,8 +96,26 @@
 						"disableBodyPruning": true
 					},
 					"request": {
-						"method": "GET",
-						"header": []
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"id\": \"691a6eac66a8956918570e82\",\n    \"firstName\": \"Jenn\",\n    \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/player",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"player"
+							]
+						}
 					},
 					"response": []
 				}
@@ -153,8 +189,17 @@
 						"disableBodyPruning": true
 					},
 					"request": {
-						"method": "GET",
-						"header": []
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/BuildTournament",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"BuildTournament"
+							]
+						}
 					},
 					"response": []
 				}
