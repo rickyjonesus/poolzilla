@@ -8,7 +8,7 @@ import { Player, PlayerSchema } from './player/domain/player';
 import { CqrsModule } from '@nestjs/cqrs';
 
 @Module({
-  imports: [PlayerModule, GameModule,MongooseModule.forRoot('mongodb://localhost:27017'),
+  imports: [PlayerModule, GameModule,MongooseModule.forRoot('mongodb://localhost:27017/poolzilla'),
     CqrsModule.forRoot(),
     
   ],

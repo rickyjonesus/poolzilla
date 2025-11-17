@@ -12,6 +12,11 @@ export class GameController {
         return this.gameService.getGames();
     }
 
+    @Get(':id')
+    getGameById(@Body('id') id: number) {
+        return this.gameService.getGameById(id);
+    }
+
     @Post()
     createGame(@Body() game: Game) {
         return this.gameService.addGame(game);

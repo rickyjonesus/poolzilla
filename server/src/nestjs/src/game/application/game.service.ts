@@ -4,6 +4,9 @@ import GameRepository from "./ports/game.repository";
 
 @Injectable()
 export class GameService{
+    async getGameById(id: number):Promise<Game | undefined> {
+        return this.gameRepository.findById(id);
+    }
     constructor(private readonly gameRepository: GameRepository) {}
 
     async getGames(): Promise<Game[]> {
