@@ -40,6 +40,18 @@
 						"header": []
 					},
 					"response": []
+				},
+				{
+					"name": "delete player",
+					"id": "236082-d7944e77-fa9e-4ddf-ade8-98b73db81e7d",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
 				}
 			],
 			"id": "236082-6d4de26e-4b8e-431d-8ec9-2da2e0dbacc9"
