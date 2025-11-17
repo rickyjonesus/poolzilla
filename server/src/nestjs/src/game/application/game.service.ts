@@ -21,5 +21,14 @@ export class GameService{
         return this.gameRepository.create(game);
     }
 
+    public async updateGame(game: Game): Promise<Game> {
+        this.verifyGame(game);
+        return this.gameRepository.update(game);
+    }
+
+    async deleteGame(id: number): Promise<void> {
+        await this.gameRepository.delete(id);
+    }   
+
     
 }

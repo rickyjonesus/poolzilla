@@ -7,7 +7,6 @@ import { Connection, Model } from 'mongoose';
 @Injectable()
 export class MongoPlayerRepository extends PlayerRepository {
   constructor(
-    @InjectConnection() private connection: Connection,
     @InjectModel(Player.name) private readonly playerModel: Model<Player>) 
  {
     super();
@@ -18,9 +17,8 @@ export class MongoPlayerRepository extends PlayerRepository {
   }
 
   async findById(id: number): Promise<Player | undefined> {
-    return this.connection.collection('players').findOne({ id }) as unknown as Player;
+    return this.playerModel.findById(id).exec();
   }
-
   async create(player: Player): Promise<Player> {
     await this.playerModel.create(player);
     return player;
@@ -32,6 +30,6 @@ export class MongoPlayerRepository extends PlayerRepository {
   }
 
   async delete(id: number): Promise<void> {
-    this.playerModel.findByIdAndDelete(id).exec();
+    await this.playerModel.findByIdAndDelete(id).exec();
   }
 }

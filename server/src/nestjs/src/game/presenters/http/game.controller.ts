@@ -18,13 +18,13 @@ export class GameController {
     }
 
     @Patch()
-    updateGame() {
-        return 'This action updates a game';
+    updateGame(@Body() game: Game) {
+        return this.gameService.updateGame(game);
     }
 
     @Delete()
-    removeGame() {
-        return 'This action removes a game';
+    removeGame(@Body('id') id: number) {
+        return this.gameService.deleteGame(id);
     }
     
 }
