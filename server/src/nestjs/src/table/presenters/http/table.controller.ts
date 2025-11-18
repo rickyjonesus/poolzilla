@@ -7,11 +7,11 @@ import { Table } from '../../domain/table';
 @Controller('game')
 export class TableController {
 
-    constructor(private readonly tournamentService: TableService) { }
+    constructor(private readonly tableService: TableService) { }
 
-    @Post("BuildTournament")
-    async buildTournament(): Promise<Table[]> {
-        return this.tournamentService.buildTournament();
+    @Post("getTables")
+    async getTables(): Promise<Table[]> {
+        return this.tableService.getTables();
     }
 
 

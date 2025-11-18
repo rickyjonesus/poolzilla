@@ -6,19 +6,11 @@ import TableRepository from "./ports/table.repository";
 
 @Injectable()
 export class TableService{
-    constructor(private readonly gameRepository: GameRepository,
-        private readonly playerRepository: PlayerRepository,
-        private readonly tournamentRepository: TableRepository
+    constructor(
+        private readonly tableRepository: TableRepository
     ) {}
 
-    async getTournaments(): Promise<Table[]> {
-        return this.tournamentRepository.findAll();
+    async getTables(): Promise<Table[]> {
+        return this.tableRepository.findAll();
     }
-
-
-async buildTournament(): Promise<Table[]> {
-    const games = await this.gameRepository.findAll();
-    const players = await this.playerRepository.findAll();
-    // Logic to build the tournament structure from the games
-    return games; // Return the structured tournament   
-}}
+}

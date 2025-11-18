@@ -18,4 +18,4 @@ import { MockTableRepository } from "../infrastructure/persistence/mock/table.re
   }],
   exports: [TableService]
 })
-export class GameModule { }
+export class TableModule { }
