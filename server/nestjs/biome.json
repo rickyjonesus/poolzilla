@@ -1,0 +1,136 @@
+{
+    "$schema": "https://biomejs.dev/schemas/2.3.5/schema.json",
+    "vcs": { "enabled": false, "clientKind": "git", "useIgnoreFile": false },
+    "files": {
+        "ignoreUnknown": false
+    },
+    "formatter": {
+        "enabled": true,
+        "formatWithErrors": false,
+        "indentStyle": "space",
+        "indentWidth": 4,
+        "lineEnding": "lf",
+        "lineWidth": 80,
+        "attributePosition": "auto",
+        "bracketSameLine": false,
+        "bracketSpacing": true,
+        "expand": "auto",
+        "useEditorconfig": true
+    },
+    "linter": {
+        "enabled": true,
+        "rules": {
+            "recommended": false,
+            "style": {
+                "useConst": {
+                    "fix": "none",
+                    "level": "warn"
+                }
+            }
+        },
+        "includes": ["**"]
+    },
+    "javascript": {
+        "parser": {
+            "unsafeParameterDecoratorsEnabled": true
+        },
+        "formatter": {
+            "jsxQuoteStyle": "double",
+            "quoteProperties": "preserve",
+            "trailingCommas": "none",
+            "semicolons": "always",
+            "arrowParentheses": "always",
+            "bracketSameLine": false,
+            "quoteStyle": "single",
+            "attributePosition": "auto",
+            "bracketSpacing": true
+        }
+    },
+    "html": { "formatter": { "selfCloseVoidElements": "always" } },
+    "overrides": [
+        {
+            "includes": ["apps/**/*.service.ts", "apps/**/*.controller.ts"],
+            "linter": { "rules": { "style": { "useImportType": "off" } } }
+        },
+        {
+            "includes": ["**/*.ts"],
+            "javascript": { "globals": ["exports"] },
+            "linter": {
+                "rules": {
+                    "complexity": {
+                        "noBannedTypes": "off",
+                        "noArguments": "error",
+                        "useArrowFunction": "off",
+                        "noUselessThisAlias": "error",
+                        "noUselessTypeConstraint": "error"
+                    },
+                    "correctness": {
+                        "noConstAssign": "off",
+                        "noGlobalObjectCalls": "off",
+                        "noInvalidBuiltinInstantiation": "off",
+                        "noInvalidConstructorSuper": "off",
+                        "noSetterReturn": "off",
+                        "noUnusedVariables": {
+                            "level": "warn",
+                            "options": {
+                                "ignoreRestSiblings": true
+                            }
+                        },
+                        "noUndeclaredVariables": "off",
+                        "noUnreachable": "off",
+                        "noUnreachableSuper": "off"
+                    },
+                    "style": {
+                        "noInferrableTypes": "off",
+                        "useConst": "warn",
+                        "noCommonJs": "error",
+                        "noNamespace": "error",
+                        "useArrayLiterals": "error",
+                        "useAsConstAssertion": "warn",
+                        "useBlockStatements": "off",
+                        "useImportType": "off"
+                    },
+                    "suspicious": {
+                        "noExplicitAny": "warn",
+                        "noClassAssign": "off",
+                        "noEmptyBlockStatements": "warn",
+                        "noDuplicateClassMembers": "off",
+                        "noDuplicateObjectKeys": "off",
+                        "noDuplicateParameters": "off",
+                        "noFunctionAssign": "off",
+                        "noImportAssign": "off",
+                        "noRedeclare": "off",
+                        "noUnsafeNegation": "off",
+                        "noVar": "error",
+                        "noWith": "off",
+                        "noConsole": "warn",
+                        "noDebugger": "error",
+                        "useGetterReturn": "off",
+                        "noExtraNonNullAssertion": "error",
+                        "noMisleadingInstantiator": "error",
+                        "noUnsafeDeclarationMerging": "error",
+                        "useNamespaceKeyword": "error"
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["**/*.spec.ts"],
+            "linter": {
+                "rules": {
+                    "correctness": {
+                        "noUnusedVariables": "off"
+                    }
+                }
+            }
+        }
+    ],
+    "assist": {
+        "enabled": true,
+        "actions": {
+            "source": {
+                "organizeImports": "off"
+            }
+        }
+    }
+}

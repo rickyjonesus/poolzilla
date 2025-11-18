@@ -1,35 +1,31 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { PlayerController } from './player.controller';
 import { PlayerService } from '../../application/player.service';
-import PlayerRepository from '../../application/ports/player.repository';
-import { ModuleMocker, MockMetadata } from 'jest-mock';
 import { Player } from '../../domain/player';
-
-const moduleMocker = new ModuleMocker(global);
 
 describe('PlayerController', () => {
   let controller: PlayerController;
-
+  let mockPlayerService: {
+    getPlayers: jest.Mock;
+    getPlayerById: jest.Mock;
+    createPlayer: jest.Mock;
+    updatePlayer: jest.Mock;
+    deletePlayer: jest.Mock;
+  };
 
   beforeEach(async () => {
+    mockPlayerService = {
+      getPlayers: jest.fn(),
+      getPlayerById: jest.fn(),
+      createPlayer: jest.fn(),
+      updatePlayer: jest.fn(),
+      deletePlayer: jest.fn(),
+    };
+
     const module: TestingModule = await Test.createTestingModule({
       controllers: [PlayerController],
-      providers: [],
-      imports: []
-    }).useMocker((token) => {
-      const results = ['test1', 'test2'];
-
-      if (typeof token === 'function') {
-        const mockMetadata = moduleMocker.getMetadata(
-          token,
-        ) as MockMetadata<any, any>;
-        const Mock = moduleMocker.generateFromMetadata(
-          mockMetadata,
-        ) as ObjectConstructor;
-        return new Mock();
-      }
-    })
-      .compile();
+      providers: [{ provide: PlayerService, useValue: mockPlayerService }],
+    }).compile();
 
     controller = module.get<PlayerController>(PlayerController);
   });
@@ -38,33 +34,44 @@ describe('PlayerController', () => {
     expect(controller).toBeDefined();
   });
 
-  it('getPlayers should be defined', () => {
-    expect(controller.getPlayers).toBeDefined();
+  it('getPlayers returns array and calls service', async () => {
+    const result = [
+      ({ firstName: 'A', lastName: 'One', email: 'a@e.com' } as unknown) as Player,
+      ({ firstName: 'B', lastName: 'Two', email: 'b@e.com' } as unknown) as Player,
+    ];
+    mockPlayerService.getPlayers.mockResolvedValue(result);
+    await expect(controller.getPlayers()).resolves.toBe(result);
+    expect(mockPlayerService.getPlayers).toHaveBeenCalled();
   });
 
-  it('getPlayerById should be defined', () => {
-    expect(controller.getPlayerById).toBeDefined();
+  it('getPlayerById returns player and calls service with id', async () => {
+    const id = 'abc123';
+    const result = ({ firstName: 'X', lastName: 'Y', email: 'x@y.com' } as unknown) as Player;
+    mockPlayerService.getPlayerById.mockResolvedValue(result);
+    await expect(controller.getPlayerById(id)).resolves.toBe(result);
+    expect(mockPlayerService.getPlayerById).toHaveBeenCalledWith(id);
   });
 
-  it('createPlayer should be defined', () => {
-    expect(controller.createPlayer).toBeDefined();
+  it('createPlayer calls service and returns created player', async () => {
+    const player = ({ firstName: 'Alice', lastName: 'L', email: 'alice@example.com' } as unknown) as Player;
+    const created = ({ ...player, _id: '1' } as unknown) as Player;
+    mockPlayerService.createPlayer.mockResolvedValue(created);
+    await expect(controller.createPlayer(player)).resolves.toBe(created);
+    expect(mockPlayerService.createPlayer).toHaveBeenCalledWith(player);
   });
 
-  it('updatePlayer should be defined', () => {
-    expect(controller.updatePlayer).toBeDefined();
+  it('updatePlayer calls service and returns updated player', async () => {
+    const player = ({ _id: '1', firstName: 'Bob', lastName: 'B', email: 'bob@example.com' } as unknown) as Player;
+    mockPlayerService.updatePlayer.mockResolvedValue(player);
+    await expect(controller.updatePlayer(player)).resolves.toBe(player);
+    expect(mockPlayerService.updatePlayer).toHaveBeenCalledWith(player);
   });
 
-  it('removePlayer should be defined', () => {
-    expect(controller.removePlayer).toBeDefined();
-  });
-
-  it('getPlayers should return an array of players', async () => {
-    const result = [{
-      
-    } as Player, {
-
-    } as Player];
-    jest.spyOn(controller, 'getPlayers').mockImplementation(() => Promise.resolve(result));
-    expect(await controller.getPlayers()).toBe(result);
+  it('removePlayer calls service and returns result', async () => {
+    const player = ({ _id: '1', firstName: 'Del', lastName: 'E', email: 'del@example.com' } as unknown) as Player;
+    const res = { deleted: true } as any;
+    mockPlayerService.deletePlayer.mockResolvedValue(res);
+    await expect(controller.removePlayer(player)).resolves.toBe(res);
+    expect(mockPlayerService.deletePlayer).toHaveBeenCalledWith(player);
   });
 });
