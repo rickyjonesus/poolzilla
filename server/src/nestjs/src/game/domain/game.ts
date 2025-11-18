@@ -2,6 +2,7 @@ import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument, Types, Document } from 'mongoose';
 import { PlayerSchema, type Player } from "../../player/domain/player";
 
+import { Location, LocationSchema } from '../../location/domain/location';
 
 @Schema()
 export class Game extends Document{
@@ -15,6 +16,11 @@ export class Game extends Document{
     @Prop({ type: PlayerSchema, default: null })
     winner: Player | null;
 
+    @Prop({ type: Date, default: null })
+    starts: Date | null;
+
+    @Prop({ type: LocationSchema, default: null })
+    location: Location | null;
 
 }
 

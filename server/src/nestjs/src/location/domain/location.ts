@@ -1,10 +1,15 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { HydratedDocument, Types, Document } from 'mongoose';
-import { PlayerSchema, type Player } from "../../player/domain/player";
+import { HydratedDocument, Document } from 'mongoose';
+import { Address, AddressSchema } from './address';
 
 
 @Schema()
-export class Location extends Document{
+export class Location extends Document {
+    @Prop({ type: String, required: true })
+    name: string;
+
+    @Prop({ type: AddressSchema, required: true })
+    address: Address;
 
 
 }
