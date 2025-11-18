@@ -2,7 +2,7 @@ import type { Game } from "../../domain/game";
 
 
 export default abstract class GameRepository {
-    abstract findAll(): Promise<Game[]>;
+    abstract findAll(limit: number, offset: number): Promise<Game[]>;
 
     abstract create(game: Game): Promise<Game>;
 

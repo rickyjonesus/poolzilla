@@ -6,8 +6,8 @@ import GameRepository from "./ports/game.repository";
 export class GameService{
     constructor(private readonly gameRepository: GameRepository) {}
 
-    async getGames(): Promise<Game[]> {
-        return this.gameRepository.findAll();
+    async getGames(limit: number, offset: number): Promise<Game[]> {
+        return this.gameRepository.findAll(limit, offset);
     }
 
     verifyGame(game: Game): void {

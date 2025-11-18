@@ -1,6 +1,7 @@
-import { Body, Controller, Delete, Get, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post } from '@nestjs/common';
 import { GameService } from '../../application/game.service';
 import { Game } from '../../domain/game';
+import { PaginationRequestModel } from '../../../shared/pagination.request-model';
 
 @Controller('game')
 export class GameController {
@@ -8,8 +9,8 @@ export class GameController {
     constructor(private readonly gameService: GameService) {}
 
     @Get()
-    getGames() {
-        return this.gameService.getGames();
+    getGames(@Param() pagination: PaginationRequestModel) {
+        return this.gameService.getGames(pagination.limit, pagination.offset);
     }
 
     @Post()
@@ -28,5 +29,3 @@ export class GameController {
     }
     
 }
-
-
