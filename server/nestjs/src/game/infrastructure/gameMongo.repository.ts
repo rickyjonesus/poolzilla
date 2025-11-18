@@ -18,8 +18,8 @@ export class MongoGameRepository extends GameRepository {
   }
 
 
-  async findAll(): Promise<Game[]> {
-    return this.gameModel.find().exec();
+  async findAll(limit: number, offset: number): Promise<Game[]> {
+    return this.gameModel.find().skip(offset).limit(limit).exec();
   }
 
   async findById(id: number): Promise<Game | undefined> {

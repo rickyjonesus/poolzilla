@@ -9,7 +9,7 @@ export class PlayerController {
     constructor(private readonly playerService: PlayerService) {}
 
     @Get()
-    getplayers() {
+    getPlayers() {
         return this.playerService.getPlayers();
     }
 
