@@ -6,13 +6,11 @@ import { TournamentService } from "./tournament.service";
 import { Tournament, TournamentSchema } from "../domain/tournament";
 import { MongooseModule } from "@nestjs/mongoose";
 import { MockTournamnetRepository } from "../infrastructure/persistence/mock/tournament.repository";
-import { PlayerModule } from "../../player/application/player.module";
-import { GameModule } from "../../game/application/game.module";
 
 
 
 @Module({
-  imports: [PlayerModule, GameModule, MongooseModule.forFeature([{ name: Tournament.name, schema: TournamentSchema }])],
+  imports: [MongooseModule.forFeature([{ name: Tournament.name, schema: TournamentSchema }])],
   controllers: [TournamentController],
   providers: [TournamentService, {
     provide: TournamentRepository,
@@ -20,4 +18,4 @@ import { GameModule } from "../../game/application/game.module";
   }],
   exports: [TournamentService]
 })
-export class TournamentModule { }
+export class GameModule { }

@@ -1,0 +1,43 @@
+import { Injectable } from '@nestjs/common';
+import type { Player } from '../../../domain/player';
+import PlayerRepository from '../../../application/ports/player.repository';
+
+@Injectable()
+export class MockPlayerRepository extends PlayerRepository {
+  public static players: Player[] = [{
+    _id: "123" as",
+    firstName: 'John',
+    lastName: 'Doe',
+    email: 'john.doe@example.com'
+  }, {
+    _id: new (require('mongoose').Types.ObjectId)('60d0fe4f5e3a6b001c8e4a01'),
+    firstName: 'Jane',
+    lastName: 'Smith',
+    email: 'jane.smith@example.com'
+  }];
+
+  async findAll(): Promise<Player[]> {
+    return MockPlayerRepository.players;
+  }
+
+  async findById(id: string): Promise<Player | undefined> {
+    return MockPlayerRepository.players.find(player => player.id === id);
+  }
+
+  async create(player: Player): Promise<Player> {
+    MockPlayerRepository.players.push(player);
+    return player;
+  }
+
+  async update(player: Player): Promise<Player> {
+    const index = MockPlayerRepository.players.findIndex(p => p.id === player.id);
+    if (index !== -1) {
+      MockPlayerRepository.players[index] = player;
+    }
+    return player;
+  }
+
+  async delete(id: string): Promise<void> {
+    MockPlayerRepository.players = MockPlayerRepository.players.filter(player => player.id !== id);
+  }
+}
