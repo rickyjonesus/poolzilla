@@ -1,6 +1,6 @@
-import { SchemaFactory,Schema } from '@nestjs/mongoose';
+import { SchemaFactory, Schema } from '@nestjs/mongoose';
 import { Prop } from '@nestjs/mongoose/dist/decorators/prop.decorator';
-import { HydratedDocument, Document  } from 'mongoose';
+import { HydratedDocument, Document } from 'mongoose';
 
 export type PlayerDocument = HydratedDocument<Player>;
 

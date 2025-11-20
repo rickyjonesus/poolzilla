@@ -1,6 +1,7 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post } from '@nestjs/common';
 import { PlayerService } from '../../application/player.service';
 import { Player } from '../../domain/player';
+import { RegisterPlayerRequestModel } from '../../domain/registerPlayer.request-model';
 
 @Controller('player')
 export class PlayerController {
@@ -18,8 +19,12 @@ export class PlayerController {
     }
 
     @Post()
-    createPlayer(@Body() player: Player) {
-        return this.playerService.createPlayer(player)
+    createPlayer(@Body() player: RegisterPlayerRequestModel) {
+        const newPlayer = new Player()
+        newPlayer.firstName = player.firstName;
+        newPlayer.lastName = player.lastName;
+        newPlayer.email = player.email;
+        return;//this.playerService.createPlayer(newPlayer);
     }
 
     @Patch()

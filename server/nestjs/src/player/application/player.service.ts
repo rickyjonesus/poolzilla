@@ -3,15 +3,17 @@ import { Player } from "../domain/player";
 import PlayerRepository from "./ports/player.repository"
 
 @Injectable()
-export class PlayerService{
-    constructor(private readonly playerRepository: PlayerRepository) {}
+export class PlayerService {
+    constructor(private readonly playerRepository: PlayerRepository) { }
 
     async getPlayers(): Promise<Player[]> {
         return this.playerRepository.findAll();
     }
 
-    async createPlayer(player: Player): Promise<Player> {
-        return this.playerRepository.create(player);
+    async createPlayer(newPlayer: Player): Promise<Player> {
+
+
+        return this.playerRepository.create(newPlayer);
     }
 
     async updatePlayer(player: Player): Promise<Player> {
@@ -24,5 +26,5 @@ export class PlayerService{
 
     async getPlayerById(playerToDelete: string): Promise<Player | undefined> {
         return this.playerRepository.findById(playerToDelete);
-    }   
+    }
 }
