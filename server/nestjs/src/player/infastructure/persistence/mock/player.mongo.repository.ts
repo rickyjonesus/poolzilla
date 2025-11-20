@@ -18,9 +18,13 @@ export class MongoPlayerRepository extends PlayerRepository {
   async findById(id: string): Promise<Player | undefined> {
     return this.playerModel.findById(id).exec();
   }
-  async create(player: Player): Promise<Player> {
-    await this.playerModel.create(player);
-    return player;
+  async create(player: { firstName: string, lastName: string, email: string }): Promise<Player> {
+    const returnPlayer = await this.playerModel.create({
+      firstName: player.firstName,
+      lastName: player.lastName,
+      email: player.email
+    });
+    return returnPlayer;
   }
 
   async update(player: Player): Promise<Player> {

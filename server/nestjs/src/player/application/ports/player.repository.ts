@@ -7,8 +7,7 @@ export default abstract class PlayerRepository {
 
     abstract update(player: Player): Player | PromiseLike<Player>;
 
-    abstract create(player: Player): Player | PromiseLike<Player>;
+    abstract create(player: { firstName: string, lastName: string, email: string }): Player | PromiseLike<Player>;
 
     abstract findAll(): Promise<Player[]>;
 }
- 

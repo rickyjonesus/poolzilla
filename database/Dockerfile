@@ -1,5 +1,5 @@
 # Use the official MongoDB image from Docker Hub
-FROM mongo:7.0
+FROM mongo:latest
 
 # Expose default MongoDB port
 EXPOSE 27017

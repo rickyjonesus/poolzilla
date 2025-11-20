@@ -20,11 +20,8 @@ export class PlayerController {
 
     @Post()
     createPlayer(@Body() player: RegisterPlayerRequestModel) {
-        const newPlayer = new Player()
-        newPlayer.firstName = player.firstName;
-        newPlayer.lastName = player.lastName;
-        newPlayer.email = player.email;
-        return;//this.playerService.createPlayer(newPlayer);
+
+        this.playerService.createPlayer(player);
     }
 
     @Patch()
