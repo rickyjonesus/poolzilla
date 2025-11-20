@@ -5,7 +5,7 @@ import { Table } from '../../domain/table';
 import { ReserveTableRequestModel } from './models/reserveTable.request-model';
 
 
-@Controller('game')
+@Controller('table')
 export class TableController {
 
     constructor(
@@ -17,7 +17,7 @@ export class TableController {
         return this.tableService.getTables();
     }
 
-    @Post()
+    @Post("reserveTable")
     reserveTable(@Body() tableReserveRequest: ReserveTableRequestModel) {
         return this.tableService.reserveTable(tableReserveRequest.locationName, tableReserveRequest.tableName, tableReserveRequest.playerEmail);
     }

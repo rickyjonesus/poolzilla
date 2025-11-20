@@ -2,7 +2,6 @@ import { Body, Controller, Delete, Get, Param, Patch, Post } from '@nestjs/commo
 import { GameService } from '../../application/game.service';
 import { Game } from '../../domain/game';
 import { PaginationRequestModel } from '../../../shared/pagination.request-model';
-import { ReserveTableRequestModel } from '../../../table/presenters/http/models/reserveTable.request-model';
 
 @Controller('game')
 export class GameController {

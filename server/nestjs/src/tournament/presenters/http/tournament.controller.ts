@@ -4,8 +4,8 @@ import { TournamentService } from '../../application/tournament.service';
 import { Tournament } from '../../domain/tournament';
 
 
-@Controller('game')
-export class GameController {
+@Controller('tournament')
+export class TournamentController {
 
     constructor(private readonly tournamentService: TournamentService) { }
 

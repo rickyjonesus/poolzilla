@@ -1,14 +1,13 @@
 import { Injectable } from '@nestjs/common';
 import { Player } from '../../../domain/player';
 import PlayerRepository from '../../../application/ports/player.repository';
-import { InjectConnection, InjectModel } from '@nestjs/mongoose';
-import { Connection, Model } from 'mongoose';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model } from 'mongoose';
 
 @Injectable()
 export class MongoPlayerRepository extends PlayerRepository {
   constructor(
-    @InjectModel(Player.name) private readonly playerModel: Model<Player>) 
- {
+    @InjectModel(Player.name) private readonly playerModel: Model<Player>) {
     super();
   }
 

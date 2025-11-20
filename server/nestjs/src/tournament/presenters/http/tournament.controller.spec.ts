@@ -1,15 +1,27 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { GameController } from './tournament.controller';
+import { TournamentController } from './tournament.controller';
+import { TournamentService } from '../../application/tournament.service';
 
-describe('PlayerController', () => {
-  let controller: GameController;
+describe('TournamentController', () => {
+  let controller: TournamentController;
+
+  const mockTournamentService = {
+    getTournaments: jest.fn(),
+    buildTournament: jest.fn(),
+  };
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      controllers: [GameController],
+      controllers: [TournamentController],
+      providers: [
+        {
+          provide: TournamentService,
+          useValue: mockTournamentService,
+        },
+      ],
     }).compile();
 
-    controller = module.get<GameController>(GameController);
+    controller = module.get<TournamentController>(TournamentController);
   });
 
   it('should be defined', () => {

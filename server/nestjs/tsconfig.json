@@ -14,14 +14,27 @@
     "strict": true,
     "strictNullChecks": false,
     "noImplicitAny": false,
-    "strictBindCallApply": false,
+    "strictBindCallApply": true,
     "forceConsistentCasingInFileNames": true,
-    "noFallthroughCasesInSwitch": false,
-    "typeRoots": ["./node_modules/@types", ".//custom_typings"],
+    "noFallthroughCasesInSwitch": true,
+    "allowUnreachableCode": false,
+    "useUnknownInCatchVariables": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noImplicitThis": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "typeRoots": [
+      "./node_modules/@types",
+      ".//custom_typings"
+    ],
     "paths": {
-      "@poolzilla/player": ["./src/player"],
-      "@poolzilla/game": ["./src/game"],
+      "@poolzilla/player": [
+        "./src/player"
+      ],
+      "@poolzilla/game": [
+        "./src/game"
+      ],
     }
-
   }
 }

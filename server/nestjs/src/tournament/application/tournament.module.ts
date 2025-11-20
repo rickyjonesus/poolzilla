@@ -1,11 +1,11 @@
 
 import { Module } from "@nestjs/common";
-import { GameController as TournamentController } from "../presenters/http/tournament.controller";
 import TournamentRepository from "./ports/tournament.repository";
 import { TournamentService } from "./tournament.service";
 import { Tournament, TournamentSchema } from "../domain/tournament";
 import { MongooseModule } from "@nestjs/mongoose";
 import { MockTournamnetRepository } from "../infrastructure/persistence/mock/tournament.repository";
+import { TournamentController } from "../presenters/http/tournament.controller";
 
 
 

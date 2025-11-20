@@ -1,4 +1,4 @@
-import { CommandHandler, EventsHandler, IEventHandler } from "@nestjs/cqrs";
+import { EventsHandler, IEventHandler } from "@nestjs/cqrs";
 import { GameCreatedEvent } from "../../domain/events/game-created.event";
 import { Logger } from "@nestjs/common";
 

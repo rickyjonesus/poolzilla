@@ -1,9 +1,6 @@
-import { Injectable, Post } from "@nestjs/common";
+import { Injectable } from "@nestjs/common";
 import type { Table } from "../domain/table";
-import GameRepository from "./ports/table.repository";
-import PlayerRepository from "../../player/application/ports/player.repository";
 import TableRepository from "./ports/table.repository";
-import { ReserveTableRequestModel } from "../presenters/http/models/reserveTable.request-model";
 
 @Injectable()
 export class TableService {
@@ -12,7 +9,7 @@ export class TableService {
         private readonly tableRepository: TableRepository
     ) { }
 
-    async reserveTable(location: string, tableName: string, playerEmail: string) {
+    async reserveTable(_location: string, _tableName: string, _playerEmail: string) {
         throw new Error('Method not implemented.');
     }
 
