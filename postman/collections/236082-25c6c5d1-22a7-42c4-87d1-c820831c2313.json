@@ -249,6 +249,11 @@
 			"id": "236082-ceaee966-8192-407d-b825-1afccd34e38a"
 		},
 		{
+			"name": "Location",
+			"item": [],
+			"id": "236082-1563800f-e4e0-4d2c-9590-8da5da1b3248"
+		},
+		{
 			"name": "HelloWorld",
 			"id": "236082-69cefa53-1053-4f29-9d8a-123663138aae",
 			"protocolProfileBehavior": {
@@ -263,18 +268,6 @@
 						"{{url}}"
 					]
 				}
-			},
-			"response": []
-		},
-		{
-			"name": "New Request",
-			"id": "236082-773cd013-639c-4642-a7f6-84668d104703",
-			"protocolProfileBehavior": {
-				"disableBodyPruning": true
-			},
-			"request": {
-				"method": "GET",
-				"header": []
 			},
 			"response": []
 		}
