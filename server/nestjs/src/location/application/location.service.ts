@@ -3,6 +3,7 @@ import LocationRepository from "./ports/location.repository";
 import { Location } from "../domain/location";
 @Injectable()
 export class LocationService {
+
     constructor(private readonly locationRepository: LocationRepository) { }
 
     async getLocations(): Promise<Location[]> {
@@ -25,6 +26,10 @@ export class LocationService {
 
     async deleteLocation(id: number): Promise<void> {
         await this.locationRepository.delete(id);
+    }
+
+    async getLocationById(id: number) {
+        return this.locationRepository.findById(id);
     }
 
 

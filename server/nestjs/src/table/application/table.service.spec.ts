@@ -2,7 +2,6 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { TableService } from './table.service';
 import TableRepository from './ports/table.repository';
 import { Table } from '../domain/table';
-import { ReserveTableRequestModel } from '../presenters/http/models/reserveTable.request-model';
 
 describe('TableService', () => {
     let service: TableService;
