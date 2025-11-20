@@ -250,7 +250,20 @@
 		},
 		{
 			"name": "Location",
-			"item": [],
+			"item": [
+				{
+					"name": "New Request",
+					"id": "236082-6bb16223-2eac-49fa-ab53-b247fd9ee8fe",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				}
+			],
 			"id": "236082-1563800f-e4e0-4d2c-9590-8da5da1b3248"
 		},
 		{
