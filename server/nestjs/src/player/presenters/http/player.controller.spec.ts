@@ -34,22 +34,24 @@ describe('PlayerController', () => {
     expect(controller).toBeDefined();
   });
 
-  it('getPlayers returns array and calls service', async () => {
-    const result = [
-      ({ firstName: 'A', lastName: 'One', email: 'a@e.com' } as unknown) as Player,
-      ({ firstName: 'B', lastName: 'Two', email: 'b@e.com' } as unknown) as Player,
-    ];
-    mockPlayerService.getPlayers.mockResolvedValue(result);
-    await expect(controller.getPlayers()).resolves.toBe(result);
-    expect(mockPlayerService.getPlayers).toHaveBeenCalled();
-  });
+  describe('getPlayers', () => {
+    it('getPlayers returns array and calls service', async () => {
+      const result = [
+        ({ firstName: 'A', lastName: 'One', email: 'a@e.com' } as unknown) as Player,
+        ({ firstName: 'B', lastName: 'Two', email: 'b@e.com' } as unknown) as Player,
+      ];
+      mockPlayerService.getPlayers.mockResolvedValue(result);
+      await expect(controller.getPlayers()).resolves.toBe(result);
+      expect(mockPlayerService.getPlayers).toHaveBeenCalled();
+    });
 
-  it('getPlayerById returns player and calls service with id', async () => {
-    const id = 'abc123';
-    const result = ({ firstName: 'X', lastName: 'Y', email: 'x@y.com' } as unknown) as Player;
-    mockPlayerService.getPlayerById.mockResolvedValue(result);
-    await expect(controller.getPlayerById(id)).resolves.toBe(result);
-    expect(mockPlayerService.getPlayerById).toHaveBeenCalledWith(id);
+    it('getPlayerById returns player and calls service with id', async () => {
+      const id = 'abc123';
+      const result = ({ firstName: 'X', lastName: 'Y', email: 'x@y.com' } as unknown) as Player;
+      mockPlayerService.getPlayerById.mockResolvedValue(result);
+      await expect(controller.getPlayerById(id)).resolves.toBe(result);
+      expect(mockPlayerService.getPlayerById).toHaveBeenCalledWith(id);
+    });
   });
 
   it('createPlayer calls service and returns created player', async () => {

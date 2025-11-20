@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: dockerfile
+      target: development
+    volumes:
+      - ..:/usr/src/app
+    command: npm run start:dev
+    depends_on:
+      - mongo
+    networks:
+      - poolzilla-net
+
+  mongo:
+    image: mongo:latest
+    restart: always
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - poolzilla-net
+
+volumes:
+  mongo-data:
+
+networks:
+  poolzilla-net:
