@@ -262,6 +262,18 @@
 						"header": []
 					},
 					"response": []
+				},
+				{
+					"name": "New Request Copy",
+					"id": "236082-72be2316-6374-445f-a52e-1c5ed2491995",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
 				}
 			],
 			"id": "236082-1563800f-e4e0-4d2c-9590-8da5da1b3248"
