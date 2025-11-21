@@ -264,7 +264,7 @@
 					"response": []
 				},
 				{
-					"name": "New Request Copy",
+					"name": "Get Locations",
 					"id": "236082-72be2316-6374-445f-a52e-1c5ed2491995",
 					"protocolProfileBehavior": {
 						"disableBodyPruning": true
