@@ -10,7 +10,7 @@ export class PlayerService {
         return this.playerRepository.findAll();
     }
 
-    async createPlayer(newPlayer: Player): Promise<Player> {
+    async createPlayer(newPlayer: { firstName: string, lastName: string, email: string }): Promise<Player> {
 
 
         return this.playerRepository.create(newPlayer);

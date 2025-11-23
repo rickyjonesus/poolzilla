@@ -249,6 +249,36 @@
 			"id": "236082-ceaee966-8192-407d-b825-1afccd34e38a"
 		},
 		{
+			"name": "Location",
+			"item": [
+				{
+					"name": "New Request",
+					"id": "236082-6bb16223-2eac-49fa-ab53-b247fd9ee8fe",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "Get Locations",
+					"id": "236082-72be2316-6374-445f-a52e-1c5ed2491995",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				}
+			],
+			"id": "236082-1563800f-e4e0-4d2c-9590-8da5da1b3248"
+		},
+		{
 			"name": "HelloWorld",
 			"id": "236082-69cefa53-1053-4f29-9d8a-123663138aae",
 			"protocolProfileBehavior": {
