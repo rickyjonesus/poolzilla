@@ -1,11 +1,14 @@
 import { SchemaFactory, Schema } from '@nestjs/mongoose';
 import { Prop } from '@nestjs/mongoose/dist/decorators/prop.decorator';
-import { HydratedDocument, Document } from 'mongoose';
+import { HydratedDocument } from 'mongoose';
 
 export type PlayerDocument = HydratedDocument<Player>;
 
 @Schema()
-export class Player extends Document {
+export class Player {
+
+    @Prop()
+    id: string;
 
     @Prop()
     firstName: string;
@@ -15,6 +18,11 @@ export class Player extends Document {
 
     @Prop()
     email: string;
+    constructor(firstName: string, lastName: string, email: string) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.email = email;
+    }
 
 }
 

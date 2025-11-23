@@ -17,14 +17,15 @@ export class PlayerService {
     }
 
     async updatePlayer(player: Player): Promise<Player> {
+
         return this.playerRepository.update(player);
     }
 
-    async deletePlayer(playerToDelete: Player): Promise<void> {
-        return this.playerRepository.delete(playerToDelete.id);
+    async deletePlayer(playerToDeleteId: string): Promise<void> {
+        return this.playerRepository.delete(playerToDeleteId);
     }
 
-    async getPlayerById(playerToDelete: string): Promise<Player | undefined> {
-        return this.playerRepository.findById(playerToDelete);
+    async getPlayerById(playerToDeleteId: string): Promise<Player | undefined> {
+        return this.playerRepository.findById(playerToDeleteId);
     }
 }

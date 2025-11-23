@@ -1,7 +1,8 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post } from '@nestjs/common';
 import { PlayerService } from '../../application/player.service';
 import { Player } from '../../domain/player';
-import { RegisterPlayerRequestModel } from '../../domain/registerPlayer.request-model';
+import { RegisterPlayerRequestModel } from './registerPlayer.request-model';
+import { UpdatePlayerRequestModel } from './updatePlayer.request-model';
 
 @Controller('player')
 export class PlayerController {
@@ -20,21 +21,20 @@ export class PlayerController {
 
     @Post()
     createPlayer(@Body() player: RegisterPlayerRequestModel) {
-        const newPlayer = new Player()
-        newPlayer.firstName = player.firstName;
-        newPlayer.lastName = player.lastName;
-        newPlayer.email = player.email;
-        return;//this.playerService.createPlayer(newPlayer);
+        const newPlayer = new Player(player.firstName, player.lastName, player.email);
+        return this.playerService.createPlayer(newPlayer);
     }
 
     @Patch()
-    updatePlayer(@Body() player: Player) {
-        return this.playerService.updatePlayer(player);
+    updatePlayer(@Body() player: UpdatePlayerRequestModel) {
+        const updatedPlayer = new Player(player.firstName, player.lastName, player.email);
+        updatedPlayer.id = player.id;
+        return this.playerService.updatePlayer(updatedPlayer);
     }
 
-    @Delete()
-    removePlayer(@Body() player: Player) {
-        return this.playerService.deletePlayer(player);
+    @Delete(":id")
+    removePlayer(@Param('id') id: string) {
+        return this.playerService.deletePlayer(id);
     }
 
 }

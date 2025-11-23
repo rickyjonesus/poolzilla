@@ -10,8 +10,6 @@ export class Location extends Document {
 
     @Prop({ type: AddressSchema, required: true })
     address: Address;
-
-
 }
 
 export const LocationSchema = SchemaFactory.createForClass(Location);

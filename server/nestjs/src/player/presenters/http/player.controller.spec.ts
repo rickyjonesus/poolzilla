@@ -73,7 +73,7 @@ describe('PlayerController', () => {
     const player = ({ _id: '1', firstName: 'Del', lastName: 'E', email: 'del@example.com' } as unknown) as Player;
     const res = { deleted: true } as any;
     mockPlayerService.deletePlayer.mockResolvedValue(res);
-    await expect(controller.removePlayer(player)).resolves.toBe(res);
-    expect(mockPlayerService.deletePlayer).toHaveBeenCalledWith(player);
+    await expect(controller.removePlayer(player.id)).resolves.toBe(res);
+    expect(mockPlayerService.deletePlayer).toHaveBeenCalledWith(player.id);
   });
 });

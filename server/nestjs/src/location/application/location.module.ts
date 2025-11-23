@@ -6,11 +6,14 @@ import { MongoLocationRepository } from "../infrastructure/locationMongo.reposit
 import { createLocationCommandHandler } from "./commands/create-location.command-handler";
 import { LocationCreatedEventHandler } from "./event-handlers/location-created-event-handler";
 import LocationRepository from "./ports/location.repository";
+import { MongooseModule } from "@nestjs/mongoose";
+import { LocationSchema } from "../domain/location";
+import { Location } from "../domain/location";
 
 
 
 @Module({
-  //imports: [MongooseModule.forFeature([{ name: Location.name, schema: LocationSchema }])],
+  imports: [MongooseModule.forFeature([{ name: Location.name, schema: LocationSchema }])],
   controllers: [LocationController],
   providers: [LocationService,
     createLocationCommandHandler,
