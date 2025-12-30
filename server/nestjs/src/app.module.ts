@@ -7,6 +7,7 @@ import { MongooseModule } from '@nestjs/mongoose/dist/mongoose.module';
 import { CqrsModule } from '@nestjs/cqrs';
 import { LocationModule } from './location/application/location.module';
 import { ConfigModule } from '@nestjs/config';
+import { HealthController } from './infrastructure/health.controller';
 
 @Module({
   imports: [PlayerModule, GameModule, LocationModule, MongooseModule.forRoot('mongodb://localhost:27017'),
@@ -16,7 +17,7 @@ import { ConfigModule } from '@nestjs/config';
       isGlobal: true, // Makes the ConfigService available everywhere
     })
   ],
-  controllers: [AppController],
+  controllers: [AppController, HealthController],
   providers: [AppService],
 })
 export class AppModule { }
