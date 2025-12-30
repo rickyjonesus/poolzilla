@@ -252,18 +252,6 @@
 			"name": "Location",
 			"item": [
 				{
-					"name": "New Request",
-					"id": "236082-6bb16223-2eac-49fa-ab53-b247fd9ee8fe",
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
-					"request": {
-						"method": "GET",
-						"header": []
-					},
-					"response": []
-				},
-				{
 					"name": "Get Locations",
 					"id": "236082-72be2316-6374-445f-a52e-1c5ed2491995",
 					"protocolProfileBehavior": {
