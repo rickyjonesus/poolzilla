@@ -1,14 +1,16 @@
 # Stage 1: Build the Angular application
-FROM node:trixie-slim AS build
+FROM node:24.7.0-alpine AS build
+RUN npm install -g pnpm
+
 WORKDIR /app
-COPY package*.json ./
-RUN npm install
+COPY package*.json package*-lock.json ./
+RUN pnpm install
 COPY . .
-RUN npm run build -- --output-path=./dist/out --configuration production
+RUN npm run build
 
 # Stage 2: Serve the application with Nginx
 FROM nginx:alpine
-COPY --from=build /app/dist/out /usr/share/nginx/html
-COPY ./nginx.conf /etc/nginx/conf.d/default.conf
+COPY nginx.conf /etc/nginx/nginx.conf
+COPY --from=build /app/dist/*/browser/ /usr/share/nginx/html/
+
 EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
