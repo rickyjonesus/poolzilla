@@ -1,0 +1,4 @@
+# main-compose.yaml
+include:
+  - path: ../observability/docker-compose.yml
+  - path: ../database/docker-compose.yml

@@ -1,0 +1,9 @@
+services:
+  mongo:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    environment:
+      MONGODB_DATABASE: poolzilla
+      MONGODB_USER: poolzilla
+      MONGODB_PASSWORD: poolzilla
