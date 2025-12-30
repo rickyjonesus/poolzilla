@@ -1,4 +1,4 @@
-# main-compose.yaml
+name: poolzilla
 include:
   - path: ../observability/docker-compose.yml
   - path: ../database/docker-compose.yml
