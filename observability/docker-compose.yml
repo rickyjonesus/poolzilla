@@ -32,3 +32,4 @@ services:
 
 networks:
   jaeger-example:
+    external: true
