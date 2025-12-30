@@ -11,14 +11,10 @@ services:
       - "16686:16686"
       - "4317:4317"
       - "4318:4318"
-    networks:
-      - jaeger-example
   prometheus:
     image: ${REGISTRY:-}prom/prometheus:${PROMETHEUS_VERSION:-latest}
     ports:
       - "9090:9090"
-    networks:
-      - jaeger-example
   hotrod:
     image: ${REGISTRY:-}jaegertracing/example-hotrod:${HOTROD_VERSION:-latest}
     # To run the latest trunk build, find the tag at Docker Hub and use the line below
@@ -30,10 +26,5 @@ services:
     command: [ "all" ]
     environment:
       - OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4318
-    networks:
-      - jaeger-example
     depends_on:
       - jaeger
-
-networks:
-  jaeger-example:
