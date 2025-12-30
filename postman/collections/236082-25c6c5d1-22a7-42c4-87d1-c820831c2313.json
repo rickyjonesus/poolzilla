@@ -295,6 +295,30 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "New Request",
+			"id": "236082-30aef946-2595-4127-98b0-6ba98eb31304",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"id": "236082-b24049e5-c761-42c9-bae7-22f44ba6954c",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
 		}
 	]
 }
