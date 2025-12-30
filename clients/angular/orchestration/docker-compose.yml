@@ -1,0 +1,5 @@
+services:
+  angular-client:
+    build: ..
+    ports:
+      - "80:80"

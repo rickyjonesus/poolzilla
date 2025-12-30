@@ -1,0 +1,5 @@
+services:
+  nestjs-server:
+    build: ..
+    ports:
+      - "3000"
