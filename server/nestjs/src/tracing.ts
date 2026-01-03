@@ -9,7 +9,7 @@ process.env.NODE_ENV = 'production';
 const traceExporter = process.env.NODE_ENV === 'development'
     ? debugExporter
     : new OTLPTraceExporter({
-        url: 'http://jaeger:4318'
+        url: 'http://localhost:4318'
     });
 export const otelSDK = new NodeSDK({
     traceExporter: traceExporter,

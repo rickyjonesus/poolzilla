@@ -1,10 +1,9 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { RegisterPlayerComponent } from "./players/register/register-player.component";
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RegisterPlayerComponent],
+  imports: [RouterModule],
   templateUrl: './app.html'
 })
 export class AppComponent {

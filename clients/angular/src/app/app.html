@@ -1,9 +1,10 @@
-<main class="main">
-  <div class="content">
-    <a routerLink="players">Players</a>
-    <br />
-    <a routerLink="">Home</a>
-  </div>
-</main>
-
-<router-outlet />
+  <main>
+    <a [routerLink]="['/']">
+      <header class="brand-name">
+        <img class="brand-logo" src="/DragonLogoSmall.png" alt="logo" aria-hidden="true">
+      </header>
+    </a>
+    <section class="content">
+      <router-outlet></router-outlet>
+    </section>
+  </main>

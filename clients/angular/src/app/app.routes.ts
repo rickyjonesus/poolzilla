@@ -1,11 +1,16 @@
-import { Routes } from '@angular/router';
-import { RegisterPlayerComponent } from './players/register/register-player.component';
 import { AppComponent } from './app.component';
+import { EditPlayerComponent } from './edit-player-component/edit-player-component';
+import { PlayerListComponent } from './player-list/player-list';
+import type { Routes } from '@angular/router';
 
 export const routes: Routes = [
     {
-        path: 'players',
-        component: RegisterPlayerComponent
+        path: 'player-list',
+        component: PlayerListComponent
+    },
+    {
+        path: 'edit-player-component',
+        component: EditPlayerComponent
     },
     {
         path: '',
