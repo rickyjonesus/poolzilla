@@ -8,7 +8,7 @@ import { HttpExceptionFilter } from './infrastructure/filters/httpexception.filt
 declare const module: any;
 
 async function bootstrap() {
-  const otelSDK = initTracing(process.env.NODE_ENV);
+  initTracing(process.env.NODE_ENV);
 
 
 

@@ -7,13 +7,11 @@ import { resourceFromAttributes } from '@opentelemetry/resources';
 import { SemanticResourceAttributes } from '@opentelemetry/semantic-conventions';
 
 const resource = resourceFromAttributes({
-    [SemanticResourceAttributes.SERVICE_NAME]: "SPA Test"
+    [SemanticResourceAttributes.SERVICE_NAME]: "Poolzilla Angular Client"
 });
 const providerConfig = {
     resource,
-    spanProcessors: [new BatchSpanProcessor(new OTLPTraceExporter(
-        { url: 'http://localhost:4318' }
-    ))],
+    spanProcessors: [new BatchSpanProcessor(new OTLPTraceExporter())],
 };
 
 const provider = new WebTracerProvider(providerConfig);

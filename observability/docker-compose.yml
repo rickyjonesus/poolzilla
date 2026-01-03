@@ -4,17 +4,22 @@
 services:
   jaeger:
     image: ${REGISTRY:-}jaegertracing/jaeger:${JAEGER_VERSION:-latest}
-    environment:
-      - COLLECTOR_OTLP_ENABLED=true
-      - LOG_LEVEL=debug
+    restart: always
     ports:
       - "16686:16686"
       - "4317:4317"
       - "4318:4318"
+    volumes:
+      - "./jaeger-ui.json:/etc/jaeger/jaeger-ui.json"
+      - "./config.yml:/etc/jaeger/config.yml"
+    command: [ "--config", "/etc/jaeger/config.yml" ]
   prometheus:
     image: ${REGISTRY:-}prom/prometheus:${PROMETHEUS_VERSION:-latest}
+    restart: always
     ports:
       - "9090:9090"
+    volumes:
+      - "./prometheus.yml:/etc/prometheus/prometheus.yml"
   hotrod:
     image: ${REGISTRY:-}jaegertracing/example-hotrod:${HOTROD_VERSION:-latest}
     # To run the latest trunk build, find the tag at Docker Hub and use the line below
@@ -25,6 +30,15 @@ services:
       - "8083:8083"
     command: [ "all" ]
     environment:
-      - OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4318
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
     depends_on:
       - jaeger
+  # grafana:
+  #   image: grafana/grafana:latest
+  #   restart: always
+  #   ports:
+  #     - "3000:3001"
+  #   environment:
+  #     - GF_SECURITY_ADMIN_PASSWORD=admin
+  #   depends_on:
+  #     - prometheus
