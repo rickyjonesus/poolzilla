@@ -1,27 +1,19 @@
 
-import { otelSDK } from './tracing';
+import { initTracing } from './tracing';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
+import { HttpExceptionFilter } from './infrastructure/filters/httpexception.filter';
 
 declare const module: any;
 
 async function bootstrap() {
-  otelSDK.start();
-  // gracefully shut down the SDK on process exit
-  process.on('SIGTERM', () => {
-    otelSDK
-      .shutdown()
-      .then(
-        () => console.log('SDK shut down successfully'),
-        (err) => console.log('Error shutting down SDK', err),
-      )
-      .finally(() => process.exit(0));
-  });
+  const otelSDK = initTracing(process.env.NODE_ENV);
 
 
 
   const app = await NestFactory.create(AppModule);
+  app.useGlobalFilters(new HttpExceptionFilter());
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,

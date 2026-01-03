@@ -1,0 +1,14 @@
+# Dependency directories
+node_modules
+# Testing and E2E
+e2e
+cypress
+# IDE files
+.vscode
+.idea
+# Git
+.git
+# Logs and temporary files
+npm-debug.log
+yarn-error.log
+dist

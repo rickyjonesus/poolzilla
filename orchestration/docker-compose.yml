@@ -1,4 +1,6 @@
-# main-compose.yaml
+name: poolzilla
 include:
   - path: ../observability/docker-compose.yml
   - path: ../database/docker-compose.yml
+  - path: ../server/nestjs/orchestration/docker-compose.yml
+  - path: ../clients/angular/orchestration/docker-compose.yml

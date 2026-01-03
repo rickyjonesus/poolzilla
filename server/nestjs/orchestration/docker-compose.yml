@@ -1,0 +1,10 @@
+services:
+  nestjs-server:
+    build: ..
+    environment:
+      - NODE_ENV=production
+    ports:
+      - "3000:3000"
+    depends_on:
+      - jaeger
+      - mongo

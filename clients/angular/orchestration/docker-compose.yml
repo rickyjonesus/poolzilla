@@ -1,0 +1,7 @@
+services:
+  angular-client:
+    build: ..
+    ports:
+      - "80:80"
+    depends_on:
+      - nestjs-server
