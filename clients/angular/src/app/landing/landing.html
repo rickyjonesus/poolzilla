@@ -1,0 +1,25 @@
+<div class="landing-container">
+  <div class="hero">
+    <h1>Welcome to Poolzilla</h1>
+    <p>Manage your players and pools effortlessly.</p>
+  </div>
+
+  <div class="auth">
+    <h2>Login</h2>
+    <form (ngSubmit)="login()">
+      <label>
+        Email
+        <input type="email" [(ngModel)]="credentials.email" name="email" required />
+      </label>
+
+      <label>
+        Password
+        <input type="password" [(ngModel)]="credentials.password" name="password" required />
+      </label>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <p class="signup-link">New? <a [routerLink]="['/signup']">Create an account</a></p>
+  </div>
+</div>
