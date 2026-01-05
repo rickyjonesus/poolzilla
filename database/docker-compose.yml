@@ -7,3 +7,4 @@ services:
       MONGODB_DATABASE: poolzilla
       MONGODB_USER: poolzilla
       MONGODB_PASSWORD: poolzilla
+
