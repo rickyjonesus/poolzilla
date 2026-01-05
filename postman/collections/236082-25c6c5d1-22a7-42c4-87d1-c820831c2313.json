@@ -305,5 +305,56 @@
 			},
 			"response": []
 		}
+	],
+	"auth": {
+		"type": "oauth2",
+		"oauth2": [
+			{
+				"key": "clientSecret",
+				"value": ".vncM6nOCH04NN6~7SmDsKEAn9",
+				"type": "string"
+			},
+			{
+				"key": "clientId",
+				"value": "6debd5d5-da02-40b9-a397-6bd98145ecc9",
+				"type": "string"
+			},
+			{
+				"key": "authUrl",
+				"value": "https://127.0.0.1:4444",
+				"type": "string"
+			},
+			{
+				"key": "addTokenTo",
+				"value": "header",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"id": "e0475a0c-2f2e-4b97-9b73-f83de42aceb4",
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"id": "24c332bb-45e0-40b3-8ec3-b7080b20d9f8",
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
 	]
 }
