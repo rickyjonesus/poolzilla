@@ -311,7 +311,7 @@
 		"oauth2": [
 			{
 				"key": "authUrl",
-				"value": "https://127.0.0.1:4445",
+				"value": "https://127.0.0.1:4444",
 				"type": "string"
 			},
 			{
@@ -335,7 +335,7 @@
 		{
 			"listen": "prerequest",
 			"script": {
-				"id": "5eb7ebb4-03f3-4fea-b52a-d6399ed1d7a2",
+				"id": "a6d48758-6437-4dad-a8df-f7fa5dc46d0c",
 				"type": "text/javascript",
 				"packages": {},
 				"requests": {},
@@ -347,7 +347,7 @@
 		{
 			"listen": "test",
 			"script": {
-				"id": "7ceacb33-0a9e-40fd-9b61-6bd284967f98",
+				"id": "1181230a-8218-4fd2-b9e0-0e3c023f9292",
 				"type": "text/javascript",
 				"packages": {},
 				"requests": {},
