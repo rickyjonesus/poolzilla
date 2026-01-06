@@ -38,6 +38,7 @@
     "@opentelemetry/resources": "^2.2.0",
     "@opentelemetry/sdk-trace-web": "^2.2.0",
     "@opentelemetry/semantic-conventions": "^1.38.0",
+    "angular-oauth2-oidc": "^20.0.2",
     "express": "^5.1.0",
     "mixpanel-browser": "^2.73.0",
     "rxjs": "~7.8.0",

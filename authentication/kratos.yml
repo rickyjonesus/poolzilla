@@ -1,0 +1,79 @@
+serve:
+  cookies:
+    same_site_mode: Lax
+  admin:
+    cors:
+     enabled: true
+     allowed_origins:
+        - http://localhost:4200
+        - http://127.0.0.1:4200
+     allowed_methods:
+        - GET
+        - PATCH
+        - POST
+        - PUT
+        - DELETE
+     allowed_headers:
+        - Access-Control-Allow-Origin
+        - X-Requested-With
+        - Authorization
+        - Content-Type
+        - Origin
+        - Authorization
+        - Content-Type
+     exposed_headers:
+        - Origin
+        - Content-Type
+        - Access-Control-Allow-Origin
+     allow_credentials: true
+     options_passthrough: false
+     max_age: 80959111
+  public:
+    cors:
+      enabled: true
+      allowed_origins:
+        - http://localhost:4200
+        - http://127.0.0.1:4200
+      allowed_methods:
+        - GET
+        - PATCH
+        - POST
+        - PUT
+        - DELETE
+      allowed_headers:
+        - Access-Control-Allow-Origin
+        - X-Requested-With
+        - Authorization
+        - Content-Type
+        - Origin
+        - Authorization
+        - Content-Type
+      exposed_headers:
+        - Origin
+        - Content-Type
+        - Access-Control-Allow-Origin
+      allow_credentials: true
+      options_passthrough: false
+      max_age: 80959111
+    debug: true 
+urls:
+  self:
+    issuer: http://127.0.0.1:4444
+  consent: http://127.0.0.1:4200/consent
+  login: http://127.0.0.1:4200/login
+  logout: http://127.0.0.1:4200/logout
+  device:
+    verification: http://127.0.0.1:4200/device/verify
+    success: http://127.0.0.1:4200/device/success
+
+secrets:
+  system:
+    - youReallyNeedToChangeThis
+
+oidc:
+  subject_identifiers:
+    supported_types:
+      - pairwise
+      - public
+    pairwise:
+      salt: youReallyNeedToChangeThis

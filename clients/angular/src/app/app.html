@@ -1,9 +1,17 @@
   <main>
+  <header class="brand-name">
     <a [routerLink]="['/']">
-      <header class="brand-name">
-        <img class="brand-logo" src="/DragonLogoSmall.png" alt="logo" aria-hidden="true">
-      </header>
+      <img class="brand-logo" src="/DragonLogoSmall.png" alt="logo" aria-hidden="true">
     </a>
+    <div class="auth-buttons" style="float: right; padding: 10px;">
+      @if (userName) {
+        <span>Welcome, {{ userName }}</span>
+        <button (click)="logout()">Logout</button>
+      } @else {
+        <button (click)="login()">Login</button>
+      }
+    </div>
+  </header>
     <section class="content">
       <router-outlet></router-outlet>
     </section>
