@@ -1,0 +1,24 @@
+<app-header></app-header>
+<div class="app-container">
+
+    <!-- Loading State -->
+    @if (auth.isLoading$ | async) {
+    <div class="loading-state">
+        <div class="loading-text">Loading...</div>
+    </div>
+    }
+
+    <!-- Error State -->
+    @if (auth.error$ | async; as error) {
+    <div class="error-state">
+        <div class="error-title">Oops!</div>
+        <div class="error-message">Something went wrong</div>
+        <div class="error-sub-message">{{ error.message }}</div>
+    </div>
+    }
+
+    <!-- Main Content -->
+    @if (!(auth.isLoading$ | async) && !(auth.error$ | async)) {
+    <router-outlet></router-outlet>
+    }
+</div>

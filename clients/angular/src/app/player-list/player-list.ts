@@ -7,6 +7,6 @@ import { RouterModule } from '@angular/router';
   templateUrl: './player-list.html',
   styleUrl: './player-list.scss',
 })
-export class PlayerListComponent {
+export class PlayerList {
 
 }

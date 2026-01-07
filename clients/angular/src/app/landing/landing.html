@@ -6,19 +6,10 @@
 
   <div class="auth">
     <h2>Login</h2>
-    <form (ngSubmit)="login()">
-      <label>
-        Email
-        <input type="email" [(ngModel)]="credentials.email" name="email" required />
-      </label>
-
-      <label>
-        Password
-        <input type="password" [(ngModel)]="credentials.password" name="password" required />
-      </label>
-
-      <button type="submit">Login</button>
-    </form>
+    <div class="login-actions">
+      <p class="action-text">Join the community and start tracking your games today.</p>
+      <app-login-button (click)="login()"></app-login-button>
+    </div>
 
     <p class="signup-link">New? <a [routerLink]="['/signup']">Create an account</a></p>
   </div>

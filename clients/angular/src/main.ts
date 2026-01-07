@@ -15,7 +15,10 @@ if (!environment.auth0.domain || !environment.auth0.clientId) {
 }
 
 // Validate domain format
-if (!environment.auth0.domain.includes('.auth0.com') && !environment.auth0.domain.includes('.us.auth0.com') && !environment.auth0.domain.includes('.eu.auth0.com') && !environment.auth0.domain.includes('.au.auth0.com')) {
+if (!environment.auth0.domain.includes('.auth0.com')
+  && !environment.auth0.domain.includes('.us.auth0.com')
+  && !environment.auth0.domain.includes('.eu.auth0.com')
+  && !environment.auth0.domain.includes('.au.auth0.com')) {
   console.warn("Auth0 domain format might be incorrect. Expected format: your-domain.auth0.com");
 }
 

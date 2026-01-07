@@ -1,15 +1,17 @@
 import { AppComponent } from './app.component';
 import { EditPlayerComponent } from './edit-player-component/edit-player-component';
-import { PlayerListComponent } from './player-list/player-list';
+import { PlayerList } from './player-list/player-list';
 import { SignupComponent } from './signup/signup';
 import { LandingComponent } from './landing/landing';
+import { DashboardComponent } from './dashboard/dashboard.component';
 import type { Routes } from '@angular/router';
 import { authGuardFn } from '@auth0/auth0-angular';
+import { ProfileComponent } from './components/profile.component';
 
 export const routes: Routes = [
     {
         path: 'player-list',
-        component: PlayerListComponent,
+        component: PlayerList,
         canActivate: [authGuardFn]
     },
     {
@@ -24,11 +26,15 @@ export const routes: Routes = [
     {
         path: '',
         component: LandingComponent
-    }
-    ,
+    },
     {
-        path: 'home',
-        component: AppComponent,
+        path: 'dashboard',
+        component: DashboardComponent,
+        canActivate: [authGuardFn]
+    },
+    {
+        path: 'profile',
+        component: ProfileComponent,
         canActivate: [authGuardFn]
     }
 ];

@@ -2,9 +2,9 @@ import { Component, inject } from '@angular/core';
 import { AuthService } from '@auth0/auth0-angular';
 
 @Component({
-    selector: 'app-login-button',
-    standalone: true,
-    template: `
+  selector: 'app-login-button',
+  standalone: true,
+  template: `
     <button 
       (click)="loginWithRedirect()" 
       class="button login"
@@ -14,9 +14,11 @@ import { AuthService } from '@auth0/auth0-angular';
   `
 })
 export class LoginButtonComponent {
-    private auth = inject(AuthService);
+  private auth = inject(AuthService);
 
-    loginWithRedirect(): void {
-        this.auth.loginWithRedirect();
-    }
+  loginWithRedirect(): void {
+    this.auth.loginWithRedirect({
+      appState: { target: '/dashboard' }
+    });
+  }
 }

@@ -3,10 +3,10 @@ import { AuthService } from '@auth0/auth0-angular';
 import { CommonModule } from '@angular/common';
 
 @Component({
-    selector: 'app-profile',
-    standalone: true,
-    imports: [CommonModule],
-    template: `
+  selector: 'app-profile',
+  standalone: true,
+  imports: [CommonModule],
+  template: `
     @if (auth.isLoading$ | async) {
       <div class="loading-text">Loading profile...</div>
     }
@@ -54,5 +54,5 @@ import { CommonModule } from '@angular/common';
   `
 })
 export class ProfileComponent {
-    protected auth = inject(AuthService);
+  protected auth = inject(AuthService);
 }
