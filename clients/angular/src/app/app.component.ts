@@ -1,53 +1,65 @@
-import { Component, Inject, PLATFORM_ID, signal } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { OAuthService } from 'angular-oauth2-oidc';
-import { authCodeFlowConfig } from './authentication';
-import { filter } from 'rxjs/operators';
-import { isPlatformBrowser } from '@angular/common';
+import { Component, inject } from '@angular/core';
+import { AuthService } from '@auth0/auth0-angular';
+import { CommonModule } from '@angular/common';
+import { LoginButtonComponent } from './components/login-button.component';
+import { LogoutButtonComponent } from './components/logout-button.component';
+import { ProfileComponent } from './components/profile.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterModule],
-  templateUrl: './app.html'
+  standalone: true,
+  imports: [CommonModule, LoginButtonComponent, LogoutButtonComponent, ProfileComponent],
+  template: `
+    <div class="app-container">
+      <!-- Loading State -->
+      @if (auth.isLoading$ | async) {
+        <div class="loading-state">
+          <div class="loading-text">Loading...</div>
+        </div>
+      }
+
+      <!-- Error State -->
+      @if (auth.error$ | async; as error) {
+        <div class="error-state">
+          <div class="error-title">Oops!</div>
+          <div class="error-message">Something went wrong</div>
+          <div class="error-sub-message">{{ error.message }}</div>
+        </div>
+      }
+
+      <!-- Main Content -->
+      @if (!(auth.isLoading$ | async) && !(auth.error$ | async)) {
+        <div class="main-card-wrapper">
+          <img 
+            src="DragonLogoSmall.png" 
+            alt="PoolZilla Logo" 
+            class="auth0-logo"
+          />
+          <h1 class="main-title">Welcome to PoolZilla</h1>
+          
+          <!-- Authenticated State -->
+          @if (auth.isAuthenticated$ | async) {
+            <div class="logged-in-section">
+              <div class="logged-in-message">✅ Successfully authenticated!</div>
+              <h2 class="profile-section-title">Your Profile</h2>
+              <div class="profile-card">
+                <app-profile />
+              </div>
+              <app-logout-button />
+            </div>
+          } @else {
+            <!-- Unauthenticated State -->
+            <div class="action-card">
+              <p class="action-text">Get started by signing in to your account</p>
+              <app-login-button />
+            </div>
+          }
+        </div>
+      }
+    </div>
+  `,
+  styles: []
 })
 export class AppComponent {
-  protected readonly title = signal('poolzilla');
-
-  constructor(private oauthService: OAuthService,
-    @Inject(PLATFORM_ID) private platformId: Object) {
-    this.oauthService.configure(authCodeFlowConfig);
-    if (isPlatformBrowser(this.platformId)) {
-      this.oauthService.loadDiscoveryDocumentAndTryLogin();
-    }
-
-    // Optional: Log events for debugging
-    this.oauthService.events
-      .pipe(filter((e) => e.type === 'token_received'))
-      .subscribe((_) => {
-        console.debug('state', this.oauthService.state);
-        this.oauthService.loadUserProfile();
-      });
-  }
-
-  get userName(): string {
-    const claims = this.oauthService.getIdentityClaims();
-    if (!claims) return '';
-    return (claims as any)['name'] || (claims as any)['sub'] || '';
-  }
-
-  get idToken(): string {
-    return this.oauthService.getIdToken();
-  }
-
-  get accessToken(): string {
-    return this.oauthService.getAccessToken();
-  }
-
-  login() {
-    this.oauthService.initCodeFlow();
-  }
-
-  logout() {
-    this.oauthService.logOut();
-  }
+  protected auth = inject(AuthService);
 }
