@@ -1,1 +1,41 @@
-<p>edit-player-component works!</p>
+<div class="edit-player-container">
+    @if (player) {
+    <header class="page-header">
+        <h1>Edit Player</h1>
+        <p>Modify details for {{ player.name }}</p>
+    </header>
+
+    <form (ngSubmit)="save()" #playerForm="ngForm" class="edit-form">
+        <div class="form-group">
+            <label for="name">Player Name</label>
+            <input type="text" id="name" name="name" [(ngModel)]="player.name" required placeholder="Enter name">
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" [(ngModel)]="player.email" placeholder="Enter email">
+        </div>
+
+        <div class="stats-locks">
+            <div class="form-group">
+                <label for="wins">Wins</label>
+                <input type="number" id="wins" name="wins" [(ngModel)]="player.wins">
+            </div>
+            <div class="form-group">
+                <label for="losses">Losses</label>
+                <input type="number" id="losses" name="losses" [(ngModel)]="player.losses">
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="save-btn" [disabled]="!playerForm.form.valid">Save Changes</button>
+            <a routerLink="/player-list" class="cancel-btn">Cancel</a>
+        </div>
+    </form>
+    } @else {
+    <div class="error-state">
+        <h2>Player not found</h2>
+        <a routerLink="/player-list" class="back-link">Back to Player List</a>
+    </div>
+    }
+</div>

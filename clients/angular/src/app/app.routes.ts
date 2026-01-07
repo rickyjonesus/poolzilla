@@ -6,7 +6,9 @@ import { LandingComponent } from './landing/landing';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import type { Routes } from '@angular/router';
 import { authGuardFn } from '@auth0/auth0-angular';
-import { ProfileComponent } from './components/profile.component';
+import { ProfileComponent } from './components/profile/profile.component';
+import { GameHistoryComponent } from './game-history/game-history.component';
+import { InvitePlayerComponent } from './invite-player/invite-player.component';
 
 export const routes: Routes = [
     {
@@ -15,7 +17,7 @@ export const routes: Routes = [
         canActivate: [authGuardFn]
     },
     {
-        path: 'edit-player-component',
+        path: 'edit-player-component/:id',
         component: EditPlayerComponent,
         canActivate: [authGuardFn]
     },
@@ -35,6 +37,16 @@ export const routes: Routes = [
     {
         path: 'profile',
         component: ProfileComponent,
+        canActivate: [authGuardFn]
+    },
+    {
+        path: 'games',
+        component: GameHistoryComponent,
+        canActivate: [authGuardFn]
+    },
+    {
+        path: 'invite-player',
+        component: InvitePlayerComponent,
         canActivate: [authGuardFn]
     }
 ];

@@ -1,0 +1,37 @@
+<div class="game-history-container">
+    <header class="page-header">
+        <h1>Game History</h1>
+        <p>Track your recent pool matches and results.</p>
+    </header>
+
+    <div class="games-list">
+        @if (games$ | async; as games) {
+        @if (games.length > 0) {
+        <div class="game-cards">
+            @for (game of games; track game.id) {
+            <div class="game-card">
+                <div class="game-date">{{ game.date | date:'mediumDate' }}</div>
+                <div class="game-details">
+                    <div class="detail-item">
+                        <span class="label">Players:</span>
+                        <span class="value">{{ getPlayerNames(game) }}</span>
+                    </div>
+                    <div class="detail-item winner">
+                        <span class="label">Winner:</span>
+                        <span class="value">{{ getWinnerName(game) }}</span>
+                    </div>
+                </div>
+                <div class="game-status" [class.won]="game.winnerId === 'u1'">
+                    {{ game.winnerId === 'u1' ? 'Victory' : 'Defeat' }}
+                </div>
+            </div>
+            }
+        </div>
+        } @else {
+        <div class="no-games">No games played yet.</div>
+        }
+        } @else {
+        <div class="loading">Loading games...</div>
+        }
+    </div>
+</div>
