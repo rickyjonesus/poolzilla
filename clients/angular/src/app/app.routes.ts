@@ -9,8 +9,14 @@ import { authGuardFn } from '@auth0/auth0-angular';
 import { ProfileComponent } from './components/profile/profile.component';
 import { GameHistoryComponent } from './game-history/game-history.component';
 import { InvitePlayerComponent } from './invite-player/invite-player.component';
+import { PlayerSearchComponent } from './player-search/player-search.component';
 
 export const routes: Routes = [
+    {
+        path: 'player-search',
+        component: PlayerSearchComponent,
+        canActivate: [authGuardFn]
+    },
     {
         path: 'player-list',
         component: PlayerList,

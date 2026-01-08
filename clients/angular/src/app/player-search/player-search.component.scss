@@ -1,0 +1,186 @@
+.search-container {
+    padding: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    width: 100%;
+    animation: fadeIn 0.6s ease-out;
+}
+
+.search-header {
+    text-align: center;
+    margin-bottom: 3rem;
+
+    h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #f7fafc;
+        margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+        font-size: 1.1rem;
+        color: #a0aec0;
+    }
+}
+
+.search-box-wrapper {
+    margin-bottom: 3rem;
+    display: flex;
+    justify-content: center;
+}
+
+.search-box {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+
+    .search-input {
+        width: 100%;
+        padding: 1.2rem 1.5rem 1.2rem 3.5rem;
+        font-size: 1.1rem;
+        background: #2d313c;
+        border: 2px solid transparent;
+        border-radius: 12px;
+        color: #fff;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+
+        &:focus {
+            outline: none;
+            border-color: #63b3ed;
+            background: #343946;
+            box-shadow: 0 4px 20px rgba(99, 179, 237, 0.3);
+        }
+
+        &::placeholder {
+            color: #718096;
+        }
+    }
+
+    .search-icon {
+        position: absolute;
+        left: 1.2rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.2rem;
+        opacity: 0.6;
+    }
+}
+
+.player-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.player-card {
+    background: #262a33;
+    border-radius: 15px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+    overflow: hidden;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        border-color: rgba(99, 179, 237, 0.3);
+
+        .challenge-btn {
+            background: #63b3ed;
+            color: #1a1e27;
+        }
+    }
+}
+
+.player-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.player-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0;
+    color: #f7fafc;
+}
+
+.player-city {
+    font-size: 0.9rem;
+    color: #a0aec0;
+}
+
+.player-stats {
+    display: flex;
+    gap: 0.8rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    .stat {
+        background: #343946;
+        padding: 0.2rem 0.5rem;
+        border-radius: 6px;
+        color: #cbd5e0;
+    }
+}
+
+.distance-tag {
+    display: flex;
+    flex-direction: column;
+    
+    .distance-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #63b3ed;
+    }
+
+    .distance-label {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #718096;
+    }
+}
+
+.challenge-btn {
+    width: 100%;
+    padding: 0.8rem;
+    border-radius: 8px;
+    border: 2px solid #63b3ed;
+    background: transparent;
+    color: #63b3ed;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.no-results {
+    text-align: center;
+    padding: 4rem;
+    color: #718096;
+    font-size: 1.2rem;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+    .search-container {
+        padding: 1rem;
+    }
+
+    .search-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .player-grid {
+        grid-template-columns: 1fr;
+    }
+}

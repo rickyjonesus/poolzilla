@@ -1,0 +1,55 @@
+<div class="search-container">
+    <header class="search-header">
+        <h1>Find Players Near You</h1>
+        <p class="subtitle">Connect with pool enthusiasts in your area</p>
+    </header>
+
+    <div class="search-box-wrapper">
+        <div class="search-box">
+            <input 
+                type="text" 
+                [(ngModel)]="searchQuery" 
+                (input)="onSearch()" 
+                placeholder="Search by name or city..." 
+                class="search-input"
+            />
+            <span class="search-icon">🔍</span>
+        </div>
+    </div>
+
+    <div class="results-container">
+        @if (filteredPlayers$ | async; as players) {
+            @if (players.length > 0) {
+                <div class="player-grid">
+                    @for (player of players; track player.id) {
+                        <div class="player-card">
+                            <div class="player-info">
+                                <div class="player-main">
+                                    <h3 class="player-name">{{ player.name }}</h3>
+                                    <span class="player-city">{{ player.location?.city }}</span>
+                                </div>
+                                <div class="player-stats">
+                                    <span class="stat">W: {{ player.wins }}</span>
+                                    <span class="stat">L: {{ player.losses }}</span>
+                                </div>
+                            </div>
+                            <div class="distance-tag">
+                                <span class="distance-value">{{ player.distance }} km</span>
+                                <span class="distance-label">away</span>
+                            </div>
+                            <button class="challenge-btn">Challenge</button>
+                        </div>
+                    }
+                </div>
+            } @else {
+                <div class="no-results">
+                    <p>No players found matching "{{ searchQuery }}"</p>
+                </div>
+            }
+        } @else {
+            <div class="loading-state">
+                <p>Finding players nearby...</p>
+            </div>
+        }
+    </div>
+</div>
