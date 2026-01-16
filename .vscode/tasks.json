@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "start-angular-server",
+      "type": "npm",
+      "path": "clients/angular",
+      "script": "start", // This assumes your package.json has a "start" script that runs "ng serve"
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": {
+        "owner": "typescript",
+        "pattern": "$tsc",
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Local:\\s+(https?://\\S+|http?://\\S+)", // Matches the URL output by ng serve
+          "endsPattern": "bundle|compiled" // Matches the completion of the compilation process
+        }
+      }
+    }
+  ]
+}

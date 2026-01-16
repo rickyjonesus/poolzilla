@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from '@nestjs/common';
 import { PlayerService } from '../../application/player.service';
 import { Player } from '../../domain/player';
 import { RegisterPlayerRequestModel } from './registerPlayer.request-model';
@@ -14,6 +14,11 @@ export class PlayerController {
         return this.playerService.getPlayers();
     }
 
+    @Get('nearby')
+    getNearbyPlayers(@Query('lat') lat: number, @Query('lng') lng: number) {
+        return this.playerService.getNearbyPlayers(Number(lat), Number(lng));
+    }
+
     @Get(':id')
     getPlayerById(@Param('id') id: string) {
         return this.playerService.getPlayerById(id);
@@ -21,7 +26,7 @@ export class PlayerController {
 
     @Post()
     createPlayer(@Body() player: RegisterPlayerRequestModel) {
-        const newPlayer = new Player(player.firstName, player.lastName, player.email);
+        const newPlayer = new Player(player.firstName, player.lastName, player.email, player.location);
         return this.playerService.createPlayer(newPlayer);
     }
 

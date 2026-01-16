@@ -18,10 +18,15 @@ export class Player {
 
     @Prop()
     email: string;
-    constructor(firstName: string, lastName: string, email: string) {
+
+    @Prop({ type: Object })
+    location: { city: string, lat: number, lng: number };
+
+    constructor(firstName: string, lastName: string, email: string, location?: { city: string, lat: number, lng: number }) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
+        this.location = location;
     }
 
 }
