@@ -3,7 +3,7 @@ import { AuthService } from '@auth0/auth0-angular';
 import { CommonModule } from '@angular/common';
 import { HeaderComponent } from './header/header.component';
 
-import { RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
@@ -13,4 +13,5 @@ import { RouterOutlet } from '@angular/router';
 })
 export class AppComponent {
   protected auth = inject(AuthService);
+  protected router = inject(Router);
 }

@@ -1,16 +1,12 @@
 <div class="landing-container">
-  <div class="hero">
-    <h1>Welcome to Poolzilla</h1>
-    <p>Manage your players and pools effortlessly.</p>
-  </div>
-
-  <div class="auth">
-    <h2>Login</h2>
-    <div class="login-actions">
-      <p class="action-text">Join the community and start tracking your games today.</p>
-      <app-login-button (click)="login()"></app-login-button>
+  <div class="hero-content">
+    <img src="/DragonLogoSmall.png" alt="Poolzilla Dragon Logo" class="hero-logo">
+    <h1 class="hero-title">Welcome to Poolzilla</h1>
+    <p class="hero-subtitle">Manage your players and pools effortlessly.</p>
+    
+    <div class="cta-group">
+      <app-login-button></app-login-button>
+      <p class="signup-text">New here? <a [routerLink]="['/signup']" class="link">Create an account</a></p>
     </div>
-
-    <p class="signup-link">New? <a [routerLink]="['/signup']">Create an account</a></p>
   </div>
 </div>

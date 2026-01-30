@@ -1,31 +1,108 @@
 .landing-container {
-  display: grid;
-  grid-template-columns: 1fr 360px;
-  gap: 32px;
+  min-height: 100vh;
+  display: flex;
   align-items: center;
-  padding: 32px;
+  justify-content: center;
+  padding: 2rem;
+  box-sizing: border-box;
+  background-color: #1a1e27; // Matches global body bg, ensuring coverage
+  color: #e2e8f0;
 
-  .hero {
-    h1 { font-size: 40px; margin: 0 0 8px; }
-    p { margin: 0; color: #555; }
+  .hero-content {
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    background-color: #262a33;
+    padding: 3rem 2rem;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    animation: fadeInScale 0.8s ease-out forwards;
   }
 
-  .auth {
-    border: 1px solid #e6e6e6;
-    padding: 16px;
-    border-radius: 8px;
-    background: #fff;
+  .hero-logo {
+    width: 120px;
+    height: auto;
+    margin-bottom: 2rem;
+    animation: slideInDown 0.8s ease-out forwards;
+  }
 
-    h2 { margin-top: 0; }
+  .hero-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin: 0 0 1rem;
+    color: #f7fafc;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    line-height: 1.2;
+  }
 
-    form { display:flex; flex-direction: column; }
+  .hero-subtitle {
+    font-size: 1.25rem;
+    color: #a0aec0;
+    margin: 0 0 2.5rem;
+    font-weight: 400;
+    line-height: 1.6;
+  }
 
-    label { display:flex; flex-direction: column; margin-bottom: 10px; }
+  .cta-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
 
-    input { padding: 8px; border-radius: 4px; border: 1px solid #ccc; }
+  // Styles for the App Login Button content if needed, 
+  // though the component itself likely carries its own button styles.
+  // We'll ensure the container aligns it well.
+  app-login-button {
+    width: 100%;
+    max-width: 250px;
+  }
 
-    button { padding: 10px; border-radius: 4px; background:#007bff; color:#fff; border:none; cursor:pointer; }
+  .signup-text {
+    font-size: 1rem;
+    color: #cbd5e0;
+    margin: 0;
 
-    .signup-link { margin-top: 12px; }
+    .link {
+      color: #63b3ed;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+
+      &:hover {
+        color: #4299e1;
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+// Animations reused from styles.scss (conceptually, or we redefine if not global)
+// Since styles.scss is global, we assume keyframes might be available, 
+// but it's safer to include them locally or ensure they are global.
+// Given styles.scss usually applies effectively, we rely on it, 
+// but adding them here ensures this component works deeply.
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
