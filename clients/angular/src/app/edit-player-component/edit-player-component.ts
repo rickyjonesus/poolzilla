@@ -1,5 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { PlayerService } from '../services/player.service';
@@ -8,7 +8,7 @@ import { Player } from '../models/game.model';
 @Component({
   selector: 'app-edit-player-component',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [FormsModule, RouterModule],
   templateUrl: './edit-player-component.html',
   styleUrl: './edit-player-component.scss',
 })

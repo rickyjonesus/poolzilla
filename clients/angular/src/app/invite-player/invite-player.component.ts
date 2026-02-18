@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { PlayerService } from '../services/player.service';
@@ -7,7 +7,7 @@ import { PlayerService } from '../services/player.service';
 @Component({
     selector: 'app-invite-player',
     standalone: true,
-    imports: [CommonModule, FormsModule, RouterModule],
+    imports: [FormsModule, RouterModule],
     templateUrl: './invite-player.component.html',
     styleUrl: './invite-player.component.scss'
 })
