@@ -25,16 +25,16 @@
                         <div class="player-card">
                             <div class="player-info">
                                 <div class="player-main">
-                                    <h3 class="player-name">{{ player.name }}</h3>
-                                    <span class="player-city">{{ player.location?.city }}</span>
+                                    <h3 class="player-name" [innerHTML]="player.name"></h3>
+                                    <span class="player-city" [innerHTML]="player.location?.city"></span>
                                 </div>
                                 <div class="player-stats">
-                                    <span class="stat">W: {{ player.wins }}</span>
-                                    <span class="stat">L: {{ player.losses }}</span>
+                                    <span class="stat">W: [innerHTML]="player.wins"></span>
+                                    <span class="stat">L: [innerHTML]="player.losses"></span>
                                 </div>
                             </div>
                             <div class="distance-tag">
-                                <span class="distance-value">{{ player.distance }} km</span>
+                                <span class="distance-value">[innerHTML]="player.distance" km</span>
                                 <span class="distance-label">away</span>
                             </div>
                             <button class="challenge-btn">Challenge</button>
@@ -43,7 +43,7 @@
                 </div>
             } @else {
                 <div class="no-results">
-                    <p>No players found matching "{{ searchQuery }}"</p>
+                    <p>No players found matching "[innerHTML]="searchQuery"</p>
                 </div>
             }
         } @else {

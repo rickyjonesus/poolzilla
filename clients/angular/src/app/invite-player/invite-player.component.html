@@ -19,8 +19,8 @@
         </div>
 
         <div class="form-actions">
-            <button type="submit" class="invite-btn" [disabled]="!inviteForm.form.valid || isSubmitting">
-                {{ isSubmitting ? 'Sending Invitation...' : 'Send Invitation' }}
+            <button type="submit" class="invite-btn" [disabled]="!inviteForm.form.valid || isSubmitting"
+                [innerText]="isSubmitting ? 'Sending Invitation...' : 'Send Invitation'">
             </button>
             <a routerLink="/player-list" class="cancel-btn">Cancel</a>
         </div>
@@ -29,7 +29,7 @@
     <div class="success-state">
         <div class="success-icon">✉️</div>
         <h2>Invitation Sent!</h2>
-        <p>We've sent an invite to <strong>{{ invitation.email }}</strong>.</p>
+        <p>We've sent an invite to <strong>[innerText]="invitation.email"></strong>.</p>
         <p class="redirect-notice">Redirecting you back to the player list...</p>
         <a routerLink="/player-list" class="manual-link">Go back now</a>
     </div>

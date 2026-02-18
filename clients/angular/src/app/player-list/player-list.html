@@ -14,22 +14,22 @@
         @for (player of players; track player.id) {
         <div class="player-card">
             <div class="player-info">
-                <h2 class="player-name">{{ player.name }}</h2>
-                <p class="player-email">{{ player.email }}</p>
+                <h2 class="player-name" [innerText]="player.name"></h2>
+                <p class="player-email" [innerText]="player.email"></p>
             </div>
 
             <div class="player-stats">
                 <div class="stat-item">
                     <span class="stat-label">Wins</span>
-                    <span class="stat-value wins">{{ player.wins }}</span>
+                    <span class="stat-value wins" [innerText]="player.wins"></span>
                 </div>
                 <div class="stat-item">
                     <span class="stat-label">Losses</span>
-                    <span class="stat-value losses">{{ player.losses }}</span>
+                    <span class="stat-value losses" [innerText]="player.losses"></span>
                 </div>
                 <div class="stat-item">
                     <span class="stat-label">Win Rate</span>
-                    <span class="stat-value rate">{{ getWinRate(player) }}</span>
+                    <span class="stat-value rate" [innerText]="getWinRate(player)"></span>
                 </div>
             </div>
 

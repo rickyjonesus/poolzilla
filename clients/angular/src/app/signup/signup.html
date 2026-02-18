@@ -2,18 +2,18 @@
   <h2>Sign Up</h2>
   <form (ngSubmit)="submit()">
     <label>
-      Name
-      <input type="text" [(ngModel)]="model.name" name="name" required />
+      First Name
+      <input type="text" [(ngModel)]="model.firstName" name="firstName" required />
+    </label>
+
+    <label>
+      Last Name
+      <input type="text" [(ngModel)]="model.lastName" name="lastName" required />
     </label>
 
     <label>
       Email
       <input type="email" [(ngModel)]="model.email" name="email" required />
-    </label>
-
-    <label>
-      Password
-      <input type="password" [(ngModel)]="model.password" name="password" required />
     </label>
 
     <button type="submit">Create account</button>

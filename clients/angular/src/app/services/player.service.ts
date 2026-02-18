@@ -1,11 +1,14 @@
 import { Injectable } from '@angular/core';
 import { Observable, of, BehaviorSubject } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
 import { Player } from '../models/game.model';
 
 @Injectable({
     providedIn: 'root'
 })
 export class PlayerService {
+    constructor(private http: HttpClient) { }
+
     private playersSubject = new BehaviorSubject<Player[]>([
         { id: 'u1', name: 'Ricky Jones', email: 'ricky@example.com', wins: 15, losses: 5, location: { city: 'New York', lat: 40.7128, lng: -74.0060 } },
         { id: 'u2', name: 'John Doe', email: 'john@example.com', wins: 8, losses: 12, location: { city: 'Brooklyn', lat: 40.6782, lng: -73.9442 } },
@@ -60,5 +63,9 @@ export class PlayerService {
 
     addPlayer(player: Player): void {
         this.playersSubject.next([...this.playersSubject.value, player]);
+    }
+
+    createPlayer(player: any): Observable<any> {
+        return this.http.post('/api/player', player);
     }
 }
