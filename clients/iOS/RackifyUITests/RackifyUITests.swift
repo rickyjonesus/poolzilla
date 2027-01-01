@@ -23,12 +23,33 @@ final class RackifyUITests: XCTestCase {
     }
 
     @MainActor
-    func testExample() throws {
-        // UI tests must launch the application that they test.
+    func testAddingUserClosesFormAndListsUserOnce() throws {
         let app = XCUIApplication()
         app.launch()
 
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
+        // The app stores users on disk, so use a name no earlier run has used.
+        let name = "Test\(UUID().uuidString.prefix(8))"
+
+        app.buttons["Add User"].tap()
+
+        let save = app.buttons["Save"]
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        XCTAssertFalse(save.isEnabled, "Save should be disabled while the names are empty")
+
+        let firstName = app.textFields["First Name"]
+        firstName.tap()
+        firstName.typeText(name)
+        XCTAssertFalse(save.isEnabled, "Save should be disabled without a last name")
+
+        let lastName = app.textFields["Last Name"]
+        lastName.tap()
+        lastName.typeText("Player")
+        XCTAssertTrue(save.isEnabled)
+        save.tap()
+
+        XCTAssertTrue(firstName.waitForNonExistence(timeout: 5), "Saving should close the form")
+        XCTAssertTrue(app.staticTexts[name].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts.matching(identifier: name).count, 1)
     }
 
     @MainActor

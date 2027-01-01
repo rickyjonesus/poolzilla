@@ -29,9 +29,22 @@
 		7AB4A5752E9AAE6400D6DEE9 /* RackifyUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RackifyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		7AB4A5A02E9AAE6400D6DEE9 /* Exceptions for "Rackify" folder in "Rackify" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 7AB4A5592E9AAE6400D6DEE9 /* Rackify */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		7AB4A55C2E9AAE6400D6DEE9 /* Rackify */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				7AB4A5A02E9AAE6400D6DEE9 /* Exceptions for "Rackify" folder in "Rackify" target */,
+			);
 			path = Rackify;
 			sourceTree = "<group>";
 		};

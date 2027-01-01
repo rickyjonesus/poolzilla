@@ -12,6 +12,7 @@ struct UserProfileView: View {
     @State private var firstName = ""
     @State private var lastName = ""
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.dismiss) private var dismiss
     private var isSaveButtonDisabled: Bool {
         firstName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
         lastName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -36,7 +37,7 @@ struct UserProfileView: View {
     private func saveUser() {
         let newUser = User(firstName: firstName, lastName: lastName)
         modelContext.insert(newUser)
-        //dismiss()
+        dismiss()
     }
     
 
