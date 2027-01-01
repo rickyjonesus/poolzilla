@@ -23,12 +23,38 @@ jobs:
         working-directory: clients/iOS
     steps:
       - uses: actions/checkout@v7
+      # A fresh runner can report no simulators at first, which makes
+      # xcodebuild fail with "Unable to find a device".
+      - name: Boot simulator
+        timeout-minutes: 10
+        run: |
+          xcodebuild -version
+          for attempt in {1..20}; do
+            udid=$(xcrun simctl list devices available --json | jq -r '
+              [.devices | to_entries[]
+                | select(.key | test("SimRuntime\\.iOS-"))
+                | (.key | capture("iOS-(?<v>[0-9-]+)$").v | split("-") | map(tonumber)) as $version
+                | .value[] | select(.name == "iPhone 17")
+                | {version: $version, udid}]
+              | sort_by(.version) | last | .udid // empty') || udid=""
+            [ -n "$udid" ] && break
+            echo "No iPhone 17 simulator yet (attempt $attempt)"
+            sleep 10
+          done
+          if [ -z "$udid" ]; then
+            xcrun simctl list runtimes
+            xcrun simctl list devices
+            echo "::error::No iPhone 17 simulator is available"
+            exit 1
+          fi
+          xcrun simctl bootstatus "$udid" -b
+          echo "SIMULATOR_UDID=$udid" >> "$GITHUB_ENV"
       - name: Build and test
         run: |
           xcodebuild test \
             -project Rackify.xcodeproj \
             -scheme Rackify \
-            -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' \
+            -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" \
             -derivedDataPath build/DerivedData \
             -resultBundlePath build/Rackify.xcresult \
             CODE_SIGNING_ALLOWED=NO
