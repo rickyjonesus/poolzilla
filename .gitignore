@@ -27,3 +27,7 @@ lerna-debug.log*
 .DS_Store
 .DS_Store
 .DS_Store
+
+# Xcode
+xcuserdata/
+/clients/iOS/build/
